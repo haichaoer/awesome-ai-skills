@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Skill 总览</title>
+<style>
+:root{
+  --bg:#0e0d0b;--card:#171511;--line:rgba(255,255,255,.075);
+  --ink:#ece9e2;--sub:#b5b0a6;--muted:#8a857c;--accent:#57c98a;--accent2:#7ee2a8;--gold:#e6c34a;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.4,.44,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.68 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1100px 560px at 14% -6%, rgba(87,201,138,.13), transparent 62%),
+    radial-gradient(950px 520px at 88% 0%, rgba(230,195,74,.09), transparent 64%),
+    radial-gradient(1500px 900px at 50% 120%, rgba(87,201,138,.06), transparent 60%),
+    linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
+  background-size:auto,auto,auto,44px 44px,44px 44px;
+}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+header{max-width:1180px;margin:0 auto;padding:72px 24px 0}
+.hero-top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--accent2);background:rgba(87,201,138,.09);border:1px solid rgba(87,201,138,.22);border-radius:999px;padding:4px 12px;animation:riseIn .6s var(--ease) both}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(87,201,138,.7)}
+header h1{font-size:clamp(32px,4.6vw,42px);letter-spacing:-.03em;line-height:1.16;margin:0 0 12px;font-weight:800;background:linear-gradient(105deg,#f7f4ee 28%,#7ee2a8 60%,#e6c34a 92%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:riseIn .7s .05s var(--ease) both}
+.sub{color:var(--sub);margin:0 0 30px;max-width:660px;font-size:15.5px;animation:riseIn .7s .12s var(--ease) both}
+.stats{display:flex;gap:12px;padding-bottom:30px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stat{display:flex;align-items:baseline;gap:8px;background:linear-gradient(180deg,#1d1a16,#171511);border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:128px;animation:riseIn .7s var(--ease) both}
+.stat:nth-child(1){animation-delay:.28s}.stat:nth-child(2){animation-delay:.38s}.stat:nth-child(3){animation-delay:.48s}
+.stat b{font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#f7f4ee}
+.stat span{color:var(--muted);font-size:13px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:26px 0 8px;animation:riseIn .7s .28s var(--ease) both}
+.path{position:relative;display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,#1d1a16,#171511);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .2s}
+.path::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(87,201,138,.08),transparent 44%);opacity:0;transition:opacity .3s}
+.path:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px rgba(0,0,0,.6);border-color:rgba(87,201,138,.3)}
+.path:hover::after{opacity:1}
+.path b{display:block;font-size:15px;margin-bottom:7px}
+.ps{display:block;font-size:13px;color:var(--accent2);font-family:ui-monospace,Consolas,monospace;margin-bottom:4px}
+.pd{display:block;font-size:13px;color:var(--muted)}
+.controls{position:sticky;top:0;z-index:10;background:rgba(14,13,11,.96);border-bottom:1px solid var(--line);padding:13px 24px;animation:fadeIn .5s .4s var(--ease) both}
+.controls-inner{max-width:1180px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 260px;min-width:190px;padding:10px 15px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#1d1a16;outline:none;color:var(--ink);box-shadow:inset 0 1px 3px rgba(0,0,0,.3);transition:border-color .2s,box-shadow .25s var(--ease)}
+input[type=search]::placeholder{color:#6f6a62}
+input[type=search]:focus{border-color:rgba(87,201,138,.5);box-shadow:0 0 0 4px rgba(87,201,138,.1)}
+.chip{border:1px solid var(--line);background:#1d1a16;border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;color:var(--sub);white-space:nowrap;transition:transform .3s var(--spring),background .18s,color .18s,border-color .18s,box-shadow .3s var(--ease)}
+.chip:hover{transform:translateY(-2px);color:var(--ink);box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.chip b{color:#6f6a62;font-weight:500;margin-left:2px}
+.chip.on{background:var(--accent);color:#0e0d0b;border-color:var(--accent);font-weight:600}
+.chip.on b{color:rgba(14,13,11,.55)}
+main{max-width:1180px;margin:0 auto;padding:8px 24px 90px}
+.group{margin-top:52px}
+.group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;padding-left:2px}
+h2{font-size:20px;margin:0;font-weight:700;letter-spacing:-.01em}
+.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{position:relative;background:linear-gradient(180deg,#1c1915,#171410);border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;display:flex;flex-direction:column;cursor:pointer;opacity:0;transform:translateY(26px);box-shadow:0 1px 2px rgba(0,0,0,.3),0 3px 10px rgba(0,0,0,.18);transition:opacity .55s var(--ease) calc(var(--i)*35ms),transform .55s var(--ease) calc(var(--i)*35ms),border-color .18s,box-shadow .3s var(--ease)}
+.card.in{opacity:1;transform:none}
+.card.in:hover{transform:translateY(-5px);box-shadow:0 22px 44px -14px rgba(0,0,0,.65),0 6px 14px rgba(0,0,0,.25);border-color:rgba(87,201,138,.34);transition-delay:0s}
+.card.in:hover h3{color:var(--accent2)}
+.card.in:hover .more{opacity:1;transform:none}
+.card.picked{opacity:0;transition:none}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h3{font-size:15px;margin:0;font-weight:700;font-family:ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:-.01em;transition:color .2s}
+.lvl{font-size:11px;letter-spacing:1px;color:var(--gold);white-space:nowrap}
+.lvl.l1{color:#5d584f}.lvl.l2{color:#b99a3e}
+.desc{margin:11px 0 13px;font-size:14px;color:#c9c4bb;flex:1}
+.when{margin:0;font-size:13px;color:var(--muted);padding-top:11px;border-top:1px dashed var(--line)}
+.k{display:inline-block;font-size:11px;background:rgba(255,255,255,.06);color:#a39d93;border-radius:4px;padding:1px 6px;margin-right:6px}
+.more{font-size:12px;color:var(--accent2);margin-top:10px;opacity:0;transform:translateX(-4px);transition:.25s var(--ease)}
+.empty{text-align:center;color:var(--muted);padding:80px 0;display:none}
+footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:#6f6a62;font-size:13px}
+#overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(6,6,5,.62)}
+#overlay.show{display:flex}
+#overlay.anim{animation:fadeIn .25s var(--ease) both}
+.dialog{position:relative;width:min(760px,100%);max-height:min(86vh,800px);background:linear-gradient(180deg,#1e1b16,#171410);border:1px solid rgba(255,255,255,.1);border-radius:18px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 10px 26px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column}
+.dialog::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold));z-index:1}
+.d-scroll{overflow-y:auto;padding:34px 38px 36px;scrollbar-width:thin;scrollbar-color:#3a362f transparent}
+.d-scroll::-webkit-scrollbar{width:8px}
+.d-scroll::-webkit-scrollbar-thumb{background:#3a362f;border-radius:4px}
+.close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#211e19;font-size:15px;cursor:pointer;color:var(--sub);transition:transform .35s var(--spring),color .2s,border-color .2s;z-index:2}
+.close:hover{transform:rotate(90deg) scale(1.08);color:var(--ink);border-color:rgba(255,255,255,.2)}
+.d-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.d-top .lvl{font-size:13px}
+.d-tag{background:rgba(255,255,255,.06);border-radius:6px;padding:2px 9px;font-size:12px;color:#b5b0a6}
+#detail h2{font-size:28px;letter-spacing:-.02em;margin:10px 0 22px;font-family:ui-monospace,Consolas,monospace;color:#f7f4ee}
+.sec{margin-bottom:26px;animation:riseIn .45s var(--ease) both}
+.sec:nth-of-type(1){animation-delay:.34s}.sec:nth-of-type(2){animation-delay:.40s}.sec:nth-of-type(3){animation-delay:.46s}
+.sec:nth-of-type(4){animation-delay:.52s}.sec:nth-of-type(5){animation-delay:.58s}.sec:nth-of-type(6){animation-delay:.64s}
+.sec:nth-of-type(7){animation-delay:.70s}.sec:nth-of-type(8){animation-delay:.76s}
+.sec h4{font-size:12px;color:var(--accent2);font-weight:600;letter-spacing:.06em;margin:0 0 8px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.sec h4::before{content:"";width:14px;height:1px;background:var(--accent)}
+.sec p{margin:0;font-size:15px;color:#ddd9d1}
+.sec ul{margin:0;padding-left:20px;font-size:15px;color:#ddd9d1}
+.sec ul li{margin:5px 0}
+.cmd{display:flex;align-items:center;gap:8px;background:#211e19;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.cmd code{flex:1;overflow:auto;white-space:nowrap;color:var(--accent2)}
+.copy{border:1px solid var(--line);background:#262219;border-radius:6px;padding:4px 9px;font-size:12px;cursor:pointer;color:var(--sub);transition:.2s}
+.copy:hover{border-color:rgba(255,255,255,.2);color:var(--ink)}
+.alt a{color:var(--accent2);text-decoration:none;margin-right:10px;border-bottom:1px dashed rgba(126,226,168,.4);transition:border-color .2s}
+.alt a:hover{border-bottom-style:solid}
+@media(max-width:640px){header{padding-top:44px}h1{font-size:27px}.grid{grid-template-columns:1fr}.d-scroll{padding:26px 20px 28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header>
+  <div class="hero-top"><span class="badge">Agent Skills 合集 · 持续更新</span></div>
+  <h1 id="h1">AI 技能总览</h1>
+  <p class="sub">按用途分类，分类内按推荐度排序。★★★ 强烈推荐 · ★★ 按需 · ★ 仅供参考。点任意卡片展开详情，支持搜索与按分类筛选。</p>
+  <div class="stats" id="stats"></div>
+  <div class="paths">
+    <a class="path" href="#01-办公文档"><b>只想把办公活干完</b><span class="ps">docx · pdf · pptx · xlsx</span><span class="pd">4 个，官方维护，装完直接产出文件</span></a>
+    <a class="path" href="#02-开发与工程"><b>写代码不想被 AI 带偏</b><span class="ps">superpowers 全套 + tdd</span><span class="pd">先问清楚 → 写计划 → 测试先行 → 交付自证</span></a>
+    <a class="path" href="#03-中文内容"><b>做自媒体要出活</b><span class="ps">baoyu 全套 + cn-skills</span><span class="pd">小红书卡片、公众号排版、口播稿一条龙</span></a>
+  </div>
+</header>
+<div class="controls"><div class="controls-inner">
+  <input type="search" id="q" placeholder="搜技能名或用途，比如 小红书、PPT、架构、测试…">
+  <div id="chips" style="display:contents"></div>
+</div></div>
+<main id="list"></main>
+<footer>每个技能目录内附 _说明.md · 新增技能见「如何新增技能.md」</footer>
+<div id="overlay">
+  <div class="dialog" id="dialog">
+    <button class="close" id="closeBtn" title="关闭 (Esc)">✕</button>
+    <div class="d-scroll" id="d-scroll"></div>
+  </div>
+</div>
+<script>
+window.SKILLS = [
+ {
+  "name": "docx",
+  "folder": "01-办公文档",
+  "level": 3,
+  "desc": "生成和修改 Word 文档，能改批注、修订、样式，产出的是能直接打开的文件",
+  "when": "要交 .docx 给客户或领导时",
+  "intro": "让 AI 直接产出和修改真正的 Word 文件。它不是把文字换个后缀名，而是调用 python-docx 这类库真实操作文档结构：标题层级、正文样式、表格、页眉页脚、批注、修订痕迹都能处理。你可以说「把这份会议记录整理成 Word，用公司模板的样式」，它会按模板生成排好版的文件；也可以丢给它一份已有的 docx，让它改第三段的措辞、在第 5 页加批注、把所有「乙方」替换成正式全称。",
+  "good": "从零生成报告、标书、方案、简历、通知；修改已有文档的措辞和格式；批量加批注、处理修订；把 Markdown 内容落成正式排版。",
+  "bad": "复杂版式（多栏混排、艺术字、精确图文环绕）做不了或很丑；扫描版 PDF 里的内容要先转文字；上百页的巨型文档处理慢且容易丢格式。",
+  "example": "你说：「把下面这份周报内容做成 Word，标题用黑体二号，正文宋体小四，末尾加个日期。」→ 它生成 report.docx，打开就能直接发。或者丢给它一份 30 页的合同说「把所有付款节点整理成表格」，它读全文、抽信息、生成带表格的新文档。",
+  "tips": "①生成前先说清样式要求（字体、字号、行距），否则默认样式很朴素。②改完一定自己打开检查一遍，长文档偶尔会有样式错乱。③文件名建议让 AI 自动带日期，方便版本管理。",
+  "alt": "pdf · doc-coauthoring",
+  "install": "plugin install document-skills@anthropic-agent-skills"
+ },
+ {
+  "name": "pdf",
+  "folder": "01-办公文档",
+  "level": 3,
+  "desc": "读 PDF、填表单、合并拆分、提取表格",
+  "when": "处理合同、报告、扫描件时",
+  "intro": "PDF 全套操作：提取文字和表格、填写表单字段、按页拆分、合并多个文件、压缩体积、提取图片。文字版 PDF 直接抽内容；扫描件会走 OCR 识别（准确率看扫描质量）。表单填写是亮点——你给一份空白申报表和一份信息清单，它能把字段一个个填进去。",
+  "good": "从合同/论文/报告里提取内容；批量拆分合并；填政府或银行表单；把一堆扫描件合并成一个带书签的文件。",
+  "bad": "加密 PDF 要先手动解密；OCR 对手写字、盖章遮挡的文字识别差；表格如果原图就歪，抽出来也歪；超大文件（几百 MB）处理慢。",
+  "example": "你说：「把这 12 份月度报表 PDF 合并成一个，按月份排，每份前面加个书签。」→ 产出合并文件，侧边栏点书签直达。或者「这是税务局的申报表 PDF，这是我的信息，帮我填好」，它逐字段填入并标出没填上的。",
+  "tips": "①处理敏感文件（合同、证件）注意都在本地跑，不外传，但结果文件自己保管好。②OCR 后务必抽查几页文字是否正确。③拆分前先让 AI 报告总页数，确认没认错文件。",
+  "alt": "docx · xlsx",
+  "install": "plugin install document-skills@anthropic-agent-skills"
+ },
+ {
+  "name": "pptx",
+  "folder": "01-办公文档",
+  "level": 3,
+  "desc": "做 PPT：套模板、排页面、配图表",
+  "when": "做汇报材料和提案时",
+  "intro": "生成真正的 PowerPoint：按大纲自动分页、套模板母版、写正文和演讲者备注、生成简单图表（柱状/饼图/流程示意）。它先搭骨架（几页、每页讲什么）再填内容，你可以在骨架阶段就介入调整，避免做完才发现结构不对。",
+  "good": "做汇报 PPT、课程讲义、产品介绍、提案；给已有大纲快速变成成品；批量统一旧 PPT 的样式。",
+  "bad": "设计感有限——复杂动画、精修版式、品牌级视觉还得设计师；图表是基础款，数据可视化大屏做不了；模板复杂时套用可能错位。",
+  "example": "你说：「把这份产品规划文档做成 15 页的 PPT，结构是背景→方案→排期→资源，每页要有演讲备注。」→ 它先给你页面清单确认，再产出 pptx，每页备注栏有讲解词。",
+  "tips": "①先让它出「页面大纲」确认结构，再让它填内容，返工最少。②公司有强制模板就把模板路径给它。③生成后重点检查图表数据是否和你给的数字一致。",
+  "alt": "baoyu-slide-deck · docx",
+  "install": "plugin install document-skills@anthropic-agent-skills"
+ },
+ {
+  "name": "xlsx",
+  "folder": "01-办公文档",
+  "level": 3,
+  "desc": "Excel：写公式、做透视表、批量清洗数据",
+  "when": "做报价表、数据报表时",
+  "intro": "Excel 重度操作：写公式（含跨表引用、条件聚合）、做透视表、批量清洗数据（去重、拆列、格式统一）、多表关联汇总。给它一堆乱数据，它能整理成规范表格；给它模板，它能按模板填充。透视表和公式是真实写进文件的，不是截图。",
+  "good": "清洗导出的原始数据（电商订单、考勤记录、日志）；做带公式的报价单、对账表；多张表合并汇总；生成图表。",
+  "bad": "十万行以上的大表建议让它写 Python 脚本处理而不是直接操作 Excel；跨工作簿引用容易出路径问题；复杂条件格式支持有限。",
+  "example": "你说：「这是三个月的流水，按月汇总每个类目的销售总额，做成透视表，再加个折线图。」→ 产出带透视表和图表的 xlsx。或者「这列手机号有的带 86 前缀，统一清洗掉」，它写好公式或脚本处理整列。",
+  "tips": "①处理前确认数据没有合并单元格（会让脚本崩溃）。②让 AI 先报「这份数据有几行几列、哪些列有空值」，确认它真读对了。③重要数据先备份，它操作文件不问你。",
+  "alt": "pdf · docx",
+  "install": "plugin install document-skills@anthropic-agent-skills"
+ },
+ {
+  "name": "doc-coauthoring",
+  "folder": "01-办公文档",
+  "level": 2,
+  "desc": "陪你从提纲到定稿一起写长文档，分段确认",
+  "when": "写方案、标书、长文时",
+  "intro": "陪你一起写长文档的工作流：先把话题聊成提纲 → 每段单独起草给你确认 → 按你的意见改 → 最后统稿统一语气。全程分段推进，每一步都停下来等你点头。适合写方案、白皮书、标书这类一个人憋不出来、又不能一次成稿的东西。",
+  "good": "结构复杂的长文（方案、白皮书、标书、深度文章）；需要边写边讨论定方向的内容；多人意见要整合的文档。",
+  "bad": "急稿不适用——分段确认比一次生成慢；不适合短文（几百字直接写就行）；最后统稿时语气可能仍需要人工调。",
+  "example": "你说：「我要写一份新能源汽车充电桩的市场方案，先帮我出提纲。」→ 它给提纲，你改完后它逐章起草，每章你可以说「这章数据不够，补充竞品对比」，它改完再进下一章。",
+  "tips": "①提纲阶段多花时间，后面返工少。②每章确认时直接说改哪里，别只说「再改改」。③收集好素材（数据、案例）提前给它，写作时它才不会编。",
+  "alt": "writing-plans · docx",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "brainstorming",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "开工前先发散需求，把没说清的地方问出来",
+  "when": "新项目、新功能动手前",
+  "intro": "写代码前的需求澄清器。它假设「用户说的需求一定有没说全的地方」，然后围绕目标、边界、异常情况、依赖关系连环发问，最后产出一份「已确认 / 待确认」清单。治的是最常见的浪费：AI 按自己的理解写完 500 行，你说「不对，我要的是另一个东西」。它强制在动手前把分歧摆到桌面上。",
+  "good": "新项目启动；接手没文档的老功能；需求只有一句话；两个功能要对接但双方描述不一致。",
+  "bad": "问题可能又多又碎，答起来累；需求已经非常明确时它会显得啰嗦；适合人和 AI 对齐，不适合已经写好需求文档的场景。",
+  "example": "你说：「帮我做一个导出订单的功能。」→ 它不会直接写，而是问：导出什么格式？要过滤哪些状态？时间跨度多大？超时怎么办？导出的文件给谁看？——答完这些问题，后面的代码一次就能写对。",
+  "tips": "①回答问题时把业务术语解释清楚，AI 不懂你的行业黑话。②不确定的问题直接说「不确定，按常见做法来」，别硬编。③清单里的「待确认」项记得回头补答。",
+  "alt": "writing-plans · grill-me",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "writing-plans",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "把讨论结果落成可执行的步骤计划",
+  "when": "方案定了要拆任务时",
+  "intro": "把聊清楚的需求落成一份「可执行计划」：每一步改哪些文件、加哪些函数、验收标准是什么、哪些步骤可以并行。计划是 Markdown 文件，能提交进仓库、能发给同事 review。它强迫 AI 在动手前把「我准备怎么干」白纸黑字写出来，你看完计划再放行。",
+  "good": "中等以上复杂度的功能开发；跨多文件的改造；需要别人（或未来的你）理解改动思路的任务。",
+  "bad": "小改动（改个文案、修个样式）不值得出计划；计划粒度太细会僵化，太粗执行时又会跑偏——文件级粒度刚好。",
+  "example": "你说：「需求聊清楚了，出个计划。」→ 它产出 plan.md：第 1 步建数据表迁移、第 2 步写 API、第 3 步改前端组件、每步带验收标准（比如「curl 该接口返回 200 且字段齐全」）。",
+  "tips": "①审计划时重点看「验收标准」是不是可执行的，模糊的验收等于没有。②发现多余步骤直接删，计划越短越好执行。③把计划提交到 git，后续 executing-plans 会读它。",
+  "alt": "executing-plans · brainstorming",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "executing-plans",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "照着计划一步步做，每步自检",
+  "when": "计划已写好、开始写代码时",
+  "intro": "照着 writing-plans 产出的计划逐步施工：每步做完先自检（跑测试、跑构建、对照验收标准），通过才进下一步，不通过就停下来报告原因，绝不带病前进。它是「计划 → 代码」的执行器，也是防跑偏的安全带——AI 最容易犯的错就是做到一半自由发挥。",
+  "good": "按计划开发新功能；分步骤的大改造；恢复中断的开发（计划文件还在就能续上）。",
+  "bad": "没有计划文件时它不知道干什么；计划本身有错它会一路错到底，所以计划要 review；纯探索性任务不适合。",
+  "example": "你说：「按 plan.md 开始执行。」→ 它做完第 1 步自动跑验收命令，贴出输出，确认无误后做第 2 步。中途测试挂了，它停下来：「第 3 步的验收失败，原因是 XX，建议先修 YY。」",
+  "tips": "①每步验收别跳过，跳过一次后面全是隐患。②计划过时了先改计划再执行。③中断后重新进入时告诉它「从第几步继续」。",
+  "alt": "writing-plans · verification-before-completion",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "test-driven-development",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "强制红-绿-重构的测试先行流程",
+  "when": "新项目核心逻辑",
+  "intro": "superpowers 版 TDD，红-绿-重构循环的原始版本。理念与 tdd 相同：测试是设计的工具而不是事后补的负担。差异在于它更强调「先想清楚接口」：写测试前先回答这个模块对外承诺什么行为，测试就是承诺的具体化。",
+  "good": "新模块设计阶段；想培养团队 TDD 习惯；和 tdd 二选一即可，功能高度重叠。",
+  "bad": "与 tdd 重复装会互相抢触发；老代码改造时先写测试很难，适合只对新增逻辑用。",
+  "example": "你说：「给购物车写个 TDD 流程。」→ 它先问「购物车对外要支持哪些操作」，你答完它把每个操作变成一个失败测试，再逐个实现。",
+  "tips": "①它和 tdd 只装一个，推荐 tdd（规则更细）。②重构步骤不要跳，红绿循环的「绿」是指全部测试都绿。",
+  "alt": "tdd",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "tdd",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "同上但规则更细，垂直切片、只测公共接口",
+  "when": "和上面二选一，推荐这个",
+  "intro": "Matt Pocock 版测试先行：严格走「写一个失败的测试 → 写最小实现让它通过 → 重构」三步循环。特色是「垂直切片」——每个测试覆盖一条完整的行为路径（比如「用户提交空表单时返回 400 和错误信息」），而不是孤立测某个函数；只测公共接口，不测内部实现。这样测试稳定、重构不碎。",
+  "good": "新项目的核心业务逻辑；支付、权限、数据校验这类错不起的模块；想强迫 AI（或自己）想清楚再写代码。",
+  "bad": "项目没有测试文化会觉得流程重；纯展示类页面收益低；AI 有时会为了「让测试通过」写出迁就测试的实现，要在 review 时盯。",
+  "example": "你说：「用 TDD 实现登录接口。」→ 它先写 test：提交空密码应返回 400——跑一遍确认失败；再写最小实现让测试变绿；然后才写下一个测试（错误密码、频率限制……）。全程你能看到红绿交替。",
+  "tips": "①测试名要写清「什么条件下发生什么」，别写 test1。②看到 AI 写出「为了让测试过而存在」的怪代码，直接打回。③测试先行对回调、IO 场景要先定接口约定。",
+  "alt": "test-driven-development · systematic-debugging",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "systematic-debugging",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "系统化排查 bug，列出假设再逐个验证",
+  "when": "遇到难复现的问题时",
+  "intro": "系统化排障法：遇到 bug 不许瞎猜，先列假设清单（「可能是缓存没失效」「可能是并发竞争」），为每个假设设计能证伪的实验，逐个排除直到定位根因，最后修完还要验证同类问题不会再犯。治的是「AI 猜一个原因改一行代码，不行再猜一个」，把排障从玄学变成流程。",
+  "good": "难复现的 bug；偶发问题；改了多处都没修好的顽固问题；线上事故复盘。",
+  "bad": "简单问题（拼错变量名）直接看代码更快；需要日志和现场数据支撑，没有信息它会瞎假设。",
+  "example": "你说：「偶发 500 错误，一天两三次，日志只有 timeout。」→ 它列假设：数据库连接池耗尽 / 下游超时 / GC 停顿，然后给每个假设配验证方法（查连接池监控、加超时日志、看 GC 曲线），逐个排除。",
+  "tips": "①提供尽可能多的现场信息（日志、监控、时间点），信息越多假设越准。②同意它的排除方案后，让它真的去查，别跳步。③找到根因后让它补一条防御性测试。",
+  "alt": "log-analyzer · error-translator",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "verification-before-completion",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "交付前必须自证：跑通、截图、给证据",
+  "when": "每次说「做完了」之前",
+  "intro": "交付自证纪律：AI 说「做完了」之前必须给出证据——测试跑过且全绿、构建成功、关键路径截图或命令输出。没有证据的「完成」不算完成。治的是 AI 最经典的毛病：代码没跑过就说「应该没问题」。",
+  "good": "任何开发任务的收尾阶段；不敢确定 AI 是否真的验证过的时候；给客户交付前。",
+  "bad": "会让收尾慢一点（要跑测试和构建）；有些环境（纯前端样式）没有自动化验证手段，需要人工看。",
+  "example": "你说：「做完了就给我证据。」→ 它跑完测试贴出「14 passed」，跑完构建贴出成功输出，把改动页面的截图给你，最后才说「完成」。",
+  "tips": "①把「要哪些证据」提前说清楚（测试？截图？接口响应？）。②证据要能复核，比如给它测试命令让它跑给你看。③证据齐全才验收，一次例外就有第二次。",
+  "alt": "tdd · executing-plans",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "requesting-code-review",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "按结构化的方式请求代码评审",
+  "when": "提交 PR 前",
+  "intro": "主动请求评审的规范格式：改动摘要、动机、影响面、自查清单（我检查过哪些点）、验证方式。评审者拿到的是结构化材料而不是「帮我看看」，沟通成本直线下降。",
+  "good": "提交 PR 前自查；请同事或另一个 AI 评审改动；跨团队协作的变更说明。",
+  "bad": "不产生代码，只是组织信息；格式对小改动略重。",
+  "example": "你说：「按评审格式总结这次改动。」→ 它产出：改了 3 个文件、动机是修复超时、影响面是订单模块、自查过空值和并发、验证方式是跑单测 + 手动下单一次。",
+  "tips": "①影响面部分让它列「可能受影响的调用方」，最容易漏。②自查清单让它诚实标注「没查到的」，别让它打包票。",
+  "alt": "receiving-code-review",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "receiving-code-review",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "正确接收评审意见，不辩解先核实",
+  "when": "被 review 之后",
+  "intro": "接收评审意见的纪律：先复现对方说的问题，确认存在再改；不同意的意见要给出证据而不是情绪；同意的意见改完要回评确认。治的是「被 review 时的两种极端」——要么全盘照改引入新 bug，要么辩护到底。",
+  "good": "处理 PR 评审意见；接收另一个 AI 的修改建议；团队 code review 文化建设。",
+  "bad": "需要评审环境配合；纯口头意见没有可复现的载体时效果打折。",
+  "example": "评审说「这里并发不安全」→ 它先写个并发测试复现问题，复现成功才改；如果复现不出来，它回复「写了 200 并发的测试没复现，是否指另一个场景？」",
+  "tips": "①所有意见先复现再动手，这一步别省。②改完回评时贴出复现脚本已通过的结果。",
+  "alt": "requesting-code-review",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "subagent-driven-development",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "把开发任务拆给子 agent 并行做",
+  "when": "任务能独立拆分时",
+  "intro": "把一个开发任务拆成几块独立子任务，派给多个子 agent 并行写，主 agent 只做拆解、整合和最终验收。适合「改 5 个互不依赖的模块」这种活——并行做完再统一跑测试，总耗时约等于最慢的那块。",
+  "good": "多模块独立改动；批量重构（每个文件独立重命名/迁移）；多方案想同时试再择优。",
+  "bad": "任务有依赖时会互相冲突，拆解是成败关键；子 agent 看不到全局，接口约定要先定死；token 消耗成倍增加。",
+  "example": "你说：「把这 6 个页面的旧 API 换成新 API，并行做。」→ 它确认 6 个页面互不依赖后，同时派 6 个子任务，收齐结果统一跑构建和测试。",
+  "tips": "①拆解时让 AI 先声明「这些任务为什么互不依赖」。②接口签名先写死再派发。③子 agent 的产出一定要统一验收，别信「各自说做完了」。",
+  "alt": "dispatching-parallel-agents",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "dispatching-parallel-agents",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "并行派发多个子任务并汇总",
+  "when": "多文件、多模块同时改",
+  "intro": "并行派发的调度器：把任务清单分发给多个子 agent，收集结果，汇总状态。和 subagent-driven-development 是一套打法，这个更偏「怎么派」的细节：谁先谁后、失败了重派给谁、结果怎么合并。",
+  "good": "批量文件处理；多环境部署验证；一轮跑多个方案对比。",
+  "bad": "同 subagent 方案的通用限制：依赖任务不能并行；并行度过高会撞 API 限流。",
+  "example": "你说：「这 20 个静态页要过一遍无障碍检查。」→ 它把 20 页分给 4 个子 agent 每人 5 页，收齐后合并成一份汇总表，标出每页的问题。",
+  "tips": "①并行度先调低（2-3）跑通再加。②单个子任务失败别重试整批，单独重派。",
+  "alt": "subagent-driven-development",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "using-git-worktrees",
+  "folder": "02-开发与工程",
+  "level": 1,
+  "desc": "用 worktree 隔离开发，不动主分支",
+  "when": "同时开多个任务时",
+  "intro": "用 git worktree 给每个任务开一个独立工作目录：主分支的目录保持干净，feature-A 和 feature-B 各在各自的文件夹里互不干扰，切换任务不用 stash。适合同时推进多个改动、或一边修线上 bug 一边开发新功能。",
+  "good": "同时开发多个功能；紧急 bug 修复插入正在进行的开发；实验性改动不想污染主工作区。",
+  "bad": "占双份磁盘；新手容易搞混「现在在哪个目录」；CI 和本地工具链要在每个 worktree 各配一次。",
+  "example": "你说：「开个 worktree 修线上 hotfix，别动我正在做的重构。」→ 它建 ../hotfix-dir 挂到 hotfix 分支，你在那边修 bug，重构目录原样不动。",
+  "tips": "①给 worktree 起清晰的目录名。②收尾记得清理（git worktree remove），别攒一桌没洗的碗。",
+  "alt": "finishing-a-development-branch",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "finishing-a-development-branch",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "分支收尾：清理、合并、写变更说明",
+  "when": "功能做完准备合并时",
+  "intro": "分支收尾清单：清理调试代码和临时文件 → 整理 commit（拆碎或合成有意义的提交）→ 写变更说明 → 合并前最后检查（跑全量测试、确认无遗漏文件）。让「做完」和「可以合并」之间不再有模糊地带。",
+  "good": "功能开发完毕准备合并；给同事交接分支；发布前的最后整理。",
+  "bad": "依赖团队有 review 流程才完整；强迫症式整理 commit 可能花时间，小项目可简化。",
+  "example": "你说：「这个分支做完了，收尾。」→ 它删掉 console.log 和临时脚本，把 11 个碎 commit 整理成 3 个有语义的提交，写出变更说明，最后跑全量测试确认。",
+  "tips": "①整理 commit 时确认没有把两个不相关的改动混在一个提交里。②变更说明写给「没参与开发的人」看。",
+  "alt": "using-git-worktrees · requesting-code-review",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "using-superpowers",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "这套方法论的入口，决定什么时候调用哪个",
+  "when": "装了整套 superpowers 后",
+  "intro": "superpowers 套件的入口调度器：它知道全套 14 个 skill 各管什么，你描述任务后它决定先调 brainstorming 还是直接 writing-plans，什么时候该 verification。装了全家桶时它自动工作；只装一两个子技能时它没存在意义。",
+  "good": "已安装 obra/superpowers 全套的用户；不确定「这活该用哪个 skill」的时候。",
+  "bad": "单装时无用武之地；调度判断偶尔选错入口，你可以直接点名子技能。",
+  "example": "你说：「帮我做个新功能。」→ 它先走 brainstorming 澄清需求，再转 writing-plans 出计划，接着 executing-plans 施工，收尾用 verification-before-completion 自证。",
+  "tips": "①装全套才有意义。②它选的流程不满意可以直接说「跳过 X，直接 Y」。",
+  "alt": "brainstorming · writing-plans",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "writing-skills",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "教你怎么写一个新 skill",
+  "when": "想自己造技能时",
+  "intro": "教你写一个新 skill 的方法论：description 怎么写才能被正确触发（写场景不写功能）、目录结构怎么组织、脚本和参考文档怎么放、什么内容该进 SKILL.md 什么该外部化。写完的 skill 是给人用也给 AI 用的文档，这门课教的是「让 AI 稳定复现你想要的流程」。",
+  "good": "想把团队 SOP 固化成 skill；想把某个 AI 的好表现沉淀下来复用；给客户定制专属技能。",
+  "bad": "写出来的 skill 质量取决于你对流程的清晰度，它只是方法论；需要反复测试触发效果。",
+  "example": "你说：「把我们的『周报生成流程』做成 skill。」→ 它帮你写 description（「当用户要写周报时使用」）、正文步骤（拉数据→填模板→加风险项）、引用模板文件。",
+  "tips": "①description 里写「当用户……时」的触发场景，别写「这是一个……工具」。②写完先在真实任务里试三次再定稿。",
+  "alt": "skill-creator",
+  "install": "plugin marketplace add obra/superpowers"
+ },
+ {
+  "name": "grill-me",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "灵魂拷问：把你的方案漏洞一个个问出来",
+  "when": "方案自认为很完美时",
+  "intro": "灵魂拷问模式：你说完方案，它扮演最挑剔的评审连环追问——「这个边界情况呢？」「为什么不用现成方案？」「挂了怎么办？」「这个数字哪来的？」——直到你的方案每个环节都有答案。被问到答不上来的地方，就是该回头补的地方。名字起的很直白：把你烤到熟。",
+  "good": "方案定稿前的压力测试；准备向上汇报或给客户提案；自信满满但总觉得差点什么的时候。",
+  "bad": "过程不舒服，心理上要有准备；纯技术细节的追问可能超出它的判断范围；日常小决定用它太重。",
+  "example": "你说：「我打算用 WebSocket 做实时推送。」→ 它追问：断线重连策略？消息顺序保证？10 万连接的内存预估？为什么不用 SSE？——每个问题都是上线后可能爆炸的点。",
+  "tips": "①答不上来的问题记下来，这就是你的待办清单。②别为了应付追问当场编答案，说「这个我需要查」比瞎编强。③一次拷问一个方案，别混着来。",
+  "alt": "brainstorming",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "research",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "动手前先查资料、看现状",
+  "when": "不熟悉的领域",
+  "intro": "动手前的调研流程：明确要查什么 → 搜文档、看 issue、找案例 → 交叉验证 → 产出带引用的调研摘要。它不拍脑袋给结论，每个结论后面跟着来源链接，过时或冲突的信息会标注出来。",
+  "good": "引入新库前的选型；不熟悉的领域摸底；排查「网上说法互相矛盾」的技术问题。",
+  "bad": "搜索结果依赖时效，快过期的信息仍要自己判断；中文资料覆盖弱；调研深度取决于你给的背景。",
+  "example": "你说：「调研一下 Bun 适不适合替代我们项目的 Node。」→ 它查官方文档、兼容性 issue、性能基准，产出摘要：支持什么、坑在哪、社区活跃度、给你的迁移建议。",
+  "tips": "①给足背景（你的技术栈、约束），针对性才强。②摘要里的链接点开验证关键结论。③明确告诉它调研范围，防止跑题。",
+  "alt": "grill-me",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "triage",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "给问题分级，先修哪个后修哪个",
+  "when": "bug 一堆不知道从哪下手",
+  "intro": "问题分级器：给你一堆 bug 或任务，按「影响面 × 紧急度 × 修复成本」排优先级，产出一张带理由的排序表。它会把「影响所有用户的崩溃」排到「改个错别字」前面，并解释为什么这个顺序。",
+  "good": "bug 积压清理；版本发布前决定哪些必修；需求池排序。",
+  "bad": "分级标准需要你确认或调整；它不知道你团队的业务权重，初始排序仅供参考。",
+  "example": "你说：「这 15 个 issue 帮我分级。」→ 它读每条描述，输出 P0/P1/P2 表：P0 是数据泄露风险和全员崩溃，P1 是主要功能受损，P2 是体验优化，每条带一句理由。",
+  "tips": "①把业务权重告诉它（比如「付费用户的 issue 一律提级」）。②分级结果每轮变化后重跑一次。",
+  "alt": "systematic-debugging",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "prototype",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "快速搭一个能跑的原型验证想法",
+  "when": "不确定方案行不行时",
+  "intro": "快速原型模式：目标不是写出能上线的代码，而是尽快验证一个想法行不行。它故意不讲究——不写测试、不抽组件、不处理异常，最快速度拼出能跑的东西给你看效果。验证通过后再按工程标准重写。",
+  "good": "验证交互想法；给客户演示概念；技术选型前试试水；说服别人「这个方案可行」。",
+  "bad": "产出代码质量低是故意的，千万别直接上线；原型阶段性能问题不具参考性；容易让人误以为「功能已经完成」。",
+  "example": "你说：「做个拖拽排序的原型看看手感。」→ 它半小时内拼出一个能拖的 demo，你试完说「手感不对，要加磁吸」，它改完再试——全都在原型阶段完成。",
+  "tips": "①原型目录和正式代码分开。②验证完明确说「重写」还是「就用这个」。③原型阶段的数据用假的，别连真库。",
+  "alt": "brainstorming · prototype",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "improve-codebase-architecture",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "架构体检，输出具体到文件和函数的重构 RFC",
+  "when": "接手老项目时",
+  "intro": "架构体检：它像刚入职的资深工程师一样通读你的代码库，按「深模块」标准（接口简单、实现深入）找出问题——接口暴露过多内部细节的「浅模块」、职责不清的上帝类、依赖方向失控的循环——输出精确到文件和函数的重构建议，格式是可直接执行的 RFC。",
+  "good": "接手没有文档的老项目；大版本重构前摸底；团队代码质量滑坡后的系统治理。",
+  "bad": "大仓库读得慢（分模块跑）；建议是「该不该改」的判断，最终决策在你；纯脚本小项目没多少可挖的。",
+  "example": "你说：「体检一下这个中间层项目。」→ 十几分钟后给你 7 条问题：订单服务直接读了库存服务的数据库表（应走接口）、配置类 900 行混合了三种职责……每条带改法和预计工作量。",
+  "tips": "①按模块跑而不是整库一起。②建议别全收，挑「改了收益最大、风险最小」的先做。③把它列的依赖关系图存下来，后续设计用得上。",
+  "alt": "codebase-design · refactor-advisor",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "codebase-design",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "深模块设计：接口简单、实现深入",
+  "when": "设计新模块时",
+  "intro": "模块设计方法论：核心是「深模块」——好的模块接口小、功能深，像钢琴键盘（88 个键弹所有曲子）而不是飞机驾驶舱（按钮多到培训一个月）。它帮你在设计新模块时定边界：哪些该藏起来、哪些必须暴露、接口怎么命名。",
+  "good": "设计新服务/新模块的接口；拆分职责不清的大类；review 别人的模块设计。",
+  "bad": "偏设计阶段的理论指导，不直接产出代码；需要你先理清业务概念。",
+  "example": "你说：「订单模块的接口怎么定？」→ 它分析后建议：对外只暴露 create/cancel/query 三个方法，内部的价格计算、库存校验全隐藏，因为调用方只关心这三件事。",
+  "tips": "①先让它列出「调用方真正需要什么」，再定接口。②接口暴露超过 7 个方法通常说明边界没想清。",
+  "alt": "improve-codebase-architecture · domain-modeling",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "domain-modeling",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "领域建模，把业务概念理清",
+  "when": "业务复杂的系统",
+  "intro": "领域建模：把业务里的名词（订单、库存、优惠券）、动词（下单、核销）、规则（一张订单最多用一张券）整理成实体、状态和关系图。产出是概念模型 + 术语表，开发、产品、运营都能看懂，避免「各自以为的同一个词不是一回事」。",
+  "good": "业务复杂的新系统起步；跨团队对齐概念；改造成遗留系统前理清现有模型。",
+  "bad": "需要业务方深度参与，AI 只能引导不能代答；建模过度会设计出用不上的抽象。",
+  "example": "你说：「给我们的积分系统建模。」→ 它追问积分怎么获取、怎么消耗、会不会过期，然后画出实体图（账户、流水、过期规则）+ 术语表，把「清零」和「过期」这种容易混的概念分开定义。",
+  "tips": "①把业务方的原话记进术语表，别翻译成开发黑话。②状态流转图重点画，90% 的 bug 出在状态没对齐。",
+  "alt": "codebase-design",
+  "install": "skills add mattpocock/skills"
+ },
+ {
+  "name": "skill-creator",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "按官方规范生成一个新的 skill 目录",
+  "when": "想造技能时",
+  "intro": "按官方规范生成新 skill 的脚手架：你描述「我要一个做 XX 的技能」，它生成符合规范的目录——SKILL.md（frontmatter + 步骤）、scripts/ 脚手架、references/ 参考文档位。和 writing-skills 的区别：那个教方法，这个直接给你半成品。",
+  "good": "快速起一个新 skill 的骨架；把一段成熟流程规范化成技能目录。",
+  "bad": "生成的 description 通常要手改；骨架不代表质量，内容还得自己填。",
+  "example": "你说：「生成一个『周报生成』的 skill 骨架。」→ 它建好 weekly-report/ 目录：SKILL.md 带触发描述和步骤框架、scripts/ 里放了拉数据的占位脚本。",
+  "tips": "①生成后第一件事改 description 的触发场景。②占位脚本替换成你真实的流程。",
+  "alt": "writing-skills · mcp-builder",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "mcp-builder",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "生成 MCP Server 脚手架",
+  "when": "要给 AI 接外部服务时",
+  "intro": "生成 MCP（Model Context Protocol）Server 的脚手架：定义工具名、参数、返回值，生成可直接运行的服务代码，AI 连上后就能调用你定义的工具（查数据库、发消息、操作文件）。适合把「AI 做不了的外部动作」封装成它做得了的工具。",
+  "good": "给 AI 接内部系统（CRM、工单、数据库）；封装常用 API 为工具；让 AI 能操作你的业务系统。",
+  "bad": "MCP 协议调试繁琐（要重启、重连）；生成的服务安全边界要自己把控（别把危险操作暴露给 AI）；需要 Node/Python 运行环境。",
+  "example": "你说：「做一个 MCP Server 让 AI 能查我们的工单系统。」→ 它生成工具定义 query_tickets(status, assignee) + 调用代码，配置好后你就能对 AI 说「查一下我这周的工单」。",
+  "tips": "①只暴露只读或低风险操作，写操作要加确认机制。②工具描述写清楚，AI 靠描述决定何时调用。",
+  "alt": "skill-creator",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "webapp-testing",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "用 Playwright 自动点页面、验流程",
+  "when": "Web 项目回归测试",
+  "intro": "用 Playwright 给 Web 应用做自动化验收：打开页面、点按钮、填表单、断言跳转和内容，把「人肉点一遍」变成脚本。它知道常见页面的测试套路：登录流程、表单校验、列表翻页、弹窗交互。",
+  "good": "回归测试（改完代码确认没弄坏别的）；给客户演示前的冒烟测试；抓取带登录的页面数据。",
+  "bad": "选择器随前端改版失效，维护成本真实存在；验证码和风控会挡住自动化；首次要下载浏览器内核。",
+  "example": "你说：「测一下登录→下单→支付这条链路。」→ 它写脚本跑一遍，报告：登录 OK、下单 OK、支付页的「确认」按钮点了没反应——定位到是按钮被遮罩挡住。",
+  "tips": "①给元素加稳定的 test-id 能让脚本寿命翻倍。②失败截图一定要看，AI 会把「元素没找到」说成「功能有问题」。",
+  "alt": "agent-browser",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "web-artifacts-builder",
+  "folder": "02-开发与工程",
+  "level": 1,
+  "desc": "搭复杂的前端 artifact",
+  "when": "做可交互演示页",
+  "intro": "搭复杂的前端 artifact：多页面路由、本地状态、图表、可交互演示，产出一个自包含的可运行页面。适合给领导/客户看「长这样、能点、能动」的东西，而不是交付级产品。",
+  "good": "交互式演示稿；数据看板原型；教学示例；产品概念验证。",
+  "bad": "产物是 demo 级，别直接上生产；数据造假的部分要标清楚。",
+  "example": "你说：「做一个能拖拽调整的排班表演示。」→ 它产出单页应用：拖拽、颜色标记、统计侧栏都能用，发给对方打开就能玩。",
+  "tips": "①先确认要演示的核心交互是哪两个，别贪多。②演示数据编得像真的，但页脚标注「演示数据」。",
+  "alt": "prototype · website-builder",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "vercel-react-best-practices",
+  "folder": "02-开发与工程",
+  "level": 3,
+  "desc": "70 条 React/Next.js 性能与写法规则",
+  "when": "写 React 时",
+  "intro": "Vercel 出的 70 条 React/Next.js 规则：Server Component 和 Client Component 怎么分、数据获取放哪里、怎么避免不必要的 re-render、图片字体加载怎么优化、路由和缓存怎么用。装上后 AI 写 React 默认按这套来，少走弯路。",
+  "good": "React/Next.js 新项目起步；review AI 写的 React 代码；团队统一风格。",
+  "bad": "绑定 Vercel 技术栈（App Router 等），老项目（Pages Router）适用性打折；规则是最佳实践不是铁律。",
+  "example": "AI 写列表页时自动选择：服务端取数据 + 客户端仅交互部分、图片用 next/image、列表项用 memo——都是这套规则在起作用。",
+  "tips": "①遇到规则和项目现状冲突，以项目现状为准并让 AI 说明取舍。②定期让它「用规则审查这个组件」。",
+  "alt": "web-design-guidelines",
+  "install": "skills add vercel-labs/agent-skills"
+ },
+ {
+  "name": "web-design-guidelines",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "按 Vercel 规范审查 UI",
+  "when": "上线前检查页面",
+  "intro": "Vercel 版 UI 规范审查：检查间距节奏（是不是 4/8 的倍数）、层级对比（标题和正文差几级）、响应式断点、可访问性（对比度、焦点态）。产出问题清单 + 修法，适合上线前的最后一道网。",
+  "good": "上线前自查；review 前端产出；新设计师和开发对齐标准。",
+  "bad": "审美判断因人而异，它给的是「行业共识」而非「你的品牌」；需要能看到页面（URL 或截图）。",
+  "example": "你说：「按规范审查这个页面。」→ 它列出：移动端标题和正文只差 2px（层级不清）、按钮焦点态缺失（可访问性）、三处间距不是 4 的倍数……每条带修法。",
+  "tips": "①把品牌规范给它做基准，否则按通用规范审。②问题清单按严重度排序先修前三条。",
+  "alt": "frontend-design · impeccable",
+  "install": "skills add vercel-labs/agent-skills"
+ },
+ {
+  "name": "emil-design-eng",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "设计工程的实现细节（间距、层级、动效）",
+  "when": "做精细界面时",
+  "intro": "Emil Kowalski（Vercel 设计工程师）的动效与交互细节：缓动曲线怎么选（进场 ease-out、退场 ease-in）、时长怎么定（150-250ms）、阴影怎么叠出层次、hover 反馈的时机。这是「为什么他的动画看起来就是舒服」的那套知识。",
+  "good": "做微交互（按钮、弹层、通知）；调动画手感；review 前端动效实现。",
+  "bad": "参数是经验值不是公式，要结合产品调；对设计审美有基础要求。",
+  "example": "你说：「这个弹窗动画太生硬。」→ 它建议：入场 220ms cubic-bezier(0.16,1,0.3,1) + 8px 上移，退场 150ms 加速离场，阴影随进度从浅到深过渡。",
+  "tips": "①一次只改一个参数，对比手感。②移动端动画时长减 20%。",
+  "alt": "animate · apple-design",
+  "install": "skills add emilkowalski/skills"
+ },
+ {
+  "name": "apple-design",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "苹果式设计语言：材质、圆角、动效曲线",
+  "when": "做 iOS 风格产品",
+  "intro": "苹果设计语言的实现要点：连续圆角（大圆角的曲率渐变）、材质层级（毛玻璃、薄厚两种）、动效节奏（弹性但不过度）、字重层级（大标题 bold、正文 regular）、间距的呼吸感。想做「iOS 感」的 Web 或 App 时用。",
+  "good": "iOS 风格的产品页；想提升整体「质感」的界面；学设计语言背后的系统逻辑。",
+  "bad": "直接照搬 Apple 视觉有商标与版权风险；Web 上部分效果（毛玻璃）性能要权衡。",
+  "example": "你说：「这个设置页想要 iOS 设置那种感觉。」→ 它给出：分组圆角 12px + 组间距 24px、行高 44px、右侧统一 chevron、开关用 iOS 样式、导航大标题滚动收缩。",
+  "tips": "①学「系统逻辑」而不是像素级抄。②深色模式必须一起做。",
+  "alt": "emil-design-eng",
+  "install": "skills add emilkowalski/skills"
+ },
+ {
+  "name": "animate",
+  "folder": "02-开发与工程",
+  "level": 2,
+  "desc": "交互动画的具体实现规则",
+  "when": "要做微交互时",
+  "intro": "交互动画实现清单：入场、退场、hover、按压反馈、列表增删的过渡、骨架屏切换。给的是可复制的参数组合（时长、曲线、位移量、透明度档位），拿来就能用，不用自己调半天。",
+  "good": "给界面补微交互；统一全站动画参数；让 AI 写出「有生命感」的过渡。",
+  "bad": "动画堆多了性能会掉，低端设备要降级；参数需要按产品气质微调。",
+  "example": "你说：「列表项删除时要有动画。」→ 它给方案：高度塌缩 200ms + 透明度 150ms + 后续项上移补位 250ms，三条曲线各不同，代码直接可贴。",
+  "tips": "①动画服务反馈，不是装饰——删东西就要有「消失」的动画。②给 prefers-reduced-motion 用户关掉。",
+  "alt": "emil-design-eng",
+  "install": "skills add emilkowalski/skills"
+ },
+ {
+  "name": "agents",
+  "folder": "02-开发与工程",
+  "level": 1,
+  "desc": "wshobson 的 185 个插件合集，多 agent 分工",
+  "when": "想要现成 agent 直接用",
+  "intro": "wshobson 的 185 个插件合集，每个插件是一组专精 agent：前端有组件架构师，后端有数据库专家，DevOps 有 SRE 角色。用思路是「给 AI 一个明确的职业身份」，比泛泛的「帮我写代码」产出稳。",
+  "good": "想给不同任务配不同「专家」；团队里想标准化各角色的提示词；探索多 agent 分工玩法。",
+  "bad": "185 个太杂，90% 你用不上；质量参差，有的插件就是一段角色扮演 prompt；token 消耗大。",
+  "example": "你说：「用数据库专家 agent 优化这条慢查询。」→ 它加载对应插件，以 DBA 视角分析执行计划、给索引建议，比泛用模式更专业。",
+  "tips": "①只装你常用的 5-10 个插件。②当字典用，用到再翻。",
+  "alt": "claude-skills-313",
+  "install": "git clone"
+ },
+ {
+  "name": "claude-skills-313",
+  "folder": "02-开发与工程",
+  "level": 1,
+  "desc": "alirezarezvani 的 313 个工程 skill 合集",
+  "when": "想自己翻着挑",
+  "intro": "alirezarezvani 的 313 个工程 skill 大全：Git 高级操作、CI/CD 配方、调试技巧、云服务模板、语言专项。当字典用——遇到什么查什么，而不是全装上。",
+  "good": "工程疑难杂症速查；学某个领域的标准做法；给团队建 skill 库时抄作业。",
+  "bad": "整包安装会把 description 撑爆，必须挑着装；部分 skill 是 prompt 而非脚本；更新慢，云服务部分可能过时。",
+  "example": "你说：「git rebase 冲突把我搞乱了。」→ 从中挑 git-rebase-recovery，按它给的流程找回丢失的提交。",
+  "tips": "①用到哪个装哪个，装完卸。②挑 skill 先看目录里有没有脚本，纯 prompt 的价值减半。",
+  "alt": "agents",
+  "install": "git clone"
+ },
+ {
+  "name": "find-skills",
+  "folder": "08-元工具",
+  "level": 3,
+  "desc": "让 AI 自己去 skills.sh 搜并安装合适的 skill",
+  "when": "永远第一个装",
+  "intro": "元技能：让 AI 自己去 skills.sh 搜、比较、安装合适的技能。你说「帮我找个能做 PDF 签名的 skill」，它去榜单搜、看评分和安装量、给你候选或直接装。是「skill 的 skill」，装了它，找技能这件事本身被自动化。",
+  "good": "不知道某个需求有没有现成 skill；定期更新技能库；替代手动翻榜单。",
+  "bad": "它选的技能你仍要审查（脚本安全、license）；榜单热度有水分；安装动作本身要你确认。",
+  "example": "你说：「有没有能让 AI 操作飞书表格的 skill？」→ 它搜 skills.sh，列出 3 个候选带热度对比，问你要装哪个。",
+  "tips": "①让它列出候选再装，别全自动。②装完用一句话测触发。",
+  "alt": "无",
+  "install": "skills add vercel-labs/skills"
+ },
+ {
+  "name": "agent-browser",
+  "folder": "99-其他",
+  "level": 2,
+  "desc": "让 AI 自己开浏览器点页面、抓数据",
+  "when": "要操作网页时",
+  "intro": "让 AI 自己开浏览器：打开页面、点按钮、填表单、截图、抓数据。基于 Playwright，AI 按任务自行编排操作序列。网页自动化和信息收集的通用底座。",
+  "good": "网页数据采集（公开数据）；批量操作后台（自己的管理系统）；自动化测试的补充。",
+  "bad": "登录态和验证码要人工介入；反爬严重的站点会对抗；页面结构变化会让脚本失效。",
+  "example": "你说：「去我们的后台把这 30 个订单状态改成已发货。」→ 它登录（你先登好）、逐个操作、截图记录每一步。",
+  "tips": "①登录先自己登好再让它操作。②批量操作前先跑 1 条验证。③敏感操作（付款、删除）永远人工。",
+  "alt": "webapp-testing",
+  "install": "skills add vercel-labs/agent-browser"
+ },
+ {
+  "name": "claude-mem",
+  "folder": "08-元工具",
+  "level": 2,
+  "desc": "给 skill 加持久化记忆，跨会话记住你的偏好",
+  "when": "长期用同一套流程",
+  "intro": "持久化记忆：把你的偏好、项目约定、常用流程存下来，跨会话复用。比如「我们的 API 返回格式永远是 code 加 data 加 msg」记一次，之后每次生成代码自动遵守。解决「每次对话都要重新交代背景」。",
+  "good": "长期合作项目（约定不用重复说）；个人工作流沉淀；团队共享上下文。",
+  "bad": "隐私敏感信息别存；记忆错了会一直错下去，要定期清理；记忆条目多了会稀释相关性。",
+  "example": "你说：「记住：我们公司的产品名永远用全称。」→ 之后所有产出自动用对名字。",
+  "tips": "①记「约定」和「偏好」，别记一次性信息。②每月清一次过时记忆。",
+  "alt": "planning-with-files",
+  "install": "git clone"
+ },
+ {
+  "name": "planning-with-files",
+  "folder": "08-元工具",
+  "level": 2,
+  "desc": "用 Markdown 文件做长任务规划，防止跑偏",
+  "when": "多天的大任务",
+  "intro": "用 Markdown 文件管理长任务：任务清单、进度标记、卡点记录、决策日志都写在文件里。AI 跨会话续做时读文件恢复上下文——解决「AI 隔天就失忆」的问题。",
+  "good": "跨天的大任务；需要人工介入检查点的流程；多阶段项目。",
+  "bad": "文件多了要维护结构；AI 偷懒不更新文件时要提醒；适合慢工出细活，不适合一口气完成的任务。",
+  "example": "你说：「这个重构预计做一周，用文件管理进度。」→ 它建 plan.md，每天结束时更新状态，下次继续时先读文件。",
+  "tips": "①文件里写「当前状态」和「下一步」，恢复最快。②每次会话结束前让它更新文件。",
+  "alt": "claude-mem · writing-plans",
+  "install": "git clone"
+ },
+ {
+  "name": "spec-kit",
+  "folder": "08-元工具",
+  "level": 1,
+  "desc": "GitHub 的规格驱动开发：需求→计划→任务→实现",
+  "when": "团队协作开发",
+  "intro": "GitHub 官方的规格驱动开发工具：需求 → 规格（spec）→ 技术计划（plan）→ 任务拆解（tasks）→ 实现。每步产物都是文件，人和 AI 都能审。团队协作时，规格先行避免「做出来不是要的」。",
+  "good": "团队协作的功能开发；需求复杂、验收严格的项目；想要文档即交付物的流程。",
+  "bad": "流程重，小需求嫌繁琐；规格写不好后面全歪，规格本身是难点；学习成本一次性投入。",
+  "example": "你说：「用 spec-kit 做用户中心模块。」→ 它引导产出 spec.md（用户故事加验收标准）、plan.md（技术方案）、tasks.md（任务清单），逐个确认后施工。",
+  "tips": "①规格里的验收标准写「可测试的语句」。②小需求可以跳过 plan 直接 tasks。",
+  "alt": "writing-plans · planning-with-files",
+  "install": "git clone"
+ },
+ {
+  "name": "frontend-design",
+  "folder": "04-设计视觉",
+  "level": 3,
+  "desc": "专治「AI 味」网页：配色、字体、留白",
+  "when": "做落地页、官网时",
+  "intro": "专治「AI 味」网页：AI 默认产出紫色渐变、大圆角、千篇一律的卡片布局，这个技能内置一套反模板规则——配色要克制（一个主色 + 中性色阶）、字体有层级（标题紧、正文松）、留白有节奏、阴影要淡、hover 要有反馈。产出的是设计决策加代码实现，不是套模板。",
+  "good": "官网、落地页、产品页；任何「看起来太像 AI 做的」页面；从零起一个新页面。",
+  "bad": "不产出品牌 VI（那是 brand-guidelines 的事）；极简风格可能过于性冷淡，要你把关；对已有页面的打磨用 impeccable 更合适。",
+  "example": "你说：「做一个咖啡品牌的落地页。」→ 它给方案：奶油底 + 深棕主色、衬线大标题 + 无衬线正文、hero 区大图配手写体点缀——然后直接产出 HTML/CSS。",
+  "tips": "①先给它「情绪关键词」（比如「温暖、手工感」），配色方向会更准。②产出后手机过一遍，响应式是它的弱项。③品牌有规范文件就先喂给它。",
+  "alt": "impeccable · brand-guidelines",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "impeccable",
+  "folder": "04-设计视觉",
+  "level": 3,
+  "desc": "审计并打磨现有产品 UI：层级、密度、空状态",
+  "when": "产品界面看不顺眼时",
+  "intro": "现有产品 UI 的审计与打磨：按层级（信息优先级）、密度（间距节奏）、空状态（空页面有没有引导）、反馈（操作有没有回应）逐项检查，打分并给改动建议。pbakaus 出品，思路是「好 UI 是打磨出来的，不是画出来的」。",
+  "good": "产品界面「说不上哪里不对但就是不精致」；上线前最后一轮打磨；老产品改版的起点评估。",
+  "bad": "需要看到你的界面（URL 或截图）；建议偏通用原则，落地要结合业务；大改动的建议要排优先级。",
+  "example": "你说：「打磨一下我们的后台首页。」→ 它给 12 条：卡片间距 12px 应为 16px（密度不均）、空状态只有一句话没有行动按钮、表格 hover 无高亮……每条带改法。",
+  "tips": "①先修「结构性」问题（层级、密度），再修「细节」问题（动效、阴影）。②改完前后截图对比，积累自己团队的 UI 标准。",
+  "alt": "frontend-design · web-design-guidelines",
+  "install": "skills add pbakaus/impeccable"
+ },
+ {
+  "name": "design-mobile-apps",
+  "folder": "04-设计视觉",
+  "level": 2,
+  "desc": "移动端 App 界面设计规范与产出",
+  "when": "做 App 页面",
+  "intro": "移动端 App 设计：iOS 和 Android 的规范差异（导航、返回手势、系统控件）、页面结构（列表页-详情页-表单页的通用模式）、触控目标尺寸（44pt 最小）、安全区适配。",
+  "good": "App 新页面设计；Web 页面转移动端；给 AI 说清移动端约束。",
+  "bad": "真机适配和系统版本差异要实测；设计稿到开发的还原度要盯；小程序和 Webview 有额外约束。",
+  "example": "你说：「设计一个健身打卡的详情页。」→ 它给结构：顶部大图 + 数据环 + 打卡按钮（底部安全区上方）+ 记录列表，标注了所有触控目标和间距值。",
+  "tips": "①按钮永远在拇指热区。②长列表考虑骨架屏。③iOS 和 Android 的返回逻辑别搞混。",
+  "alt": "frontend-design",
+  "install": "skills add designed-by-ai/skills"
+ },
+ {
+  "name": "ui-taste",
+  "folder": "04-设计视觉",
+  "level": 1,
+  "desc": "UI 审美把关，指出哪里俗",
+  "when": "设计稿评审",
+  "intro": "UI 审美把关：你说「帮我看看这个设计」，它按对比、对齐、重复、亲密性四原则点评哪里俗、哪里乱、哪里不一致，并给参照方向。是「点评者」不是「执行者」——产出意见不产出代码。",
+  "good": "设计稿评审；自己拿不准时的第二意见；培养审美时理解「为什么这样更好」。",
+  "bad": "主观性强，它的品味不一定符合你的品牌；只能看到你给的材料（截图或 URL）；意见不等于实现。",
+  "example": "你说：「这个首页有什么问题？」→ 它说：主视觉不够主——四个元素抢焦点；按钮和背景对比度不足；栅格在第三列断了。建议弱化次要元素、拉大按钮对比。",
+  "tips": "①一次审一个页面。②把它的意见当「检查清单」而不是「标准答案」。③重要设计多找几个人看。",
+  "alt": "impeccable",
+  "install": "skills add uizze.sh"
+ },
+ {
+  "name": "canvas-design",
+  "folder": "04-设计视觉",
+  "level": 1,
+  "desc": "海报、画布类视觉设计",
+  "when": "做宣传图",
+  "intro": "画布类视觉设计：海报、横幅、banner、封面图。构图逻辑（三分法、视觉动线）、文字层级（主标题一眼可读）、色彩对比（背景与文字的分离度）。产出设计稿或 HTML/CSS 实现。",
+  "good": "活动海报、公众号头图、banner 位；需要「构图意识」的静态视觉。",
+  "bad": "打印物料要另做色彩管理（RGB 转 CMYK）；复杂插画还是得靠图像生成或设计师；多尺寸适配要逐个出。",
+  "example": "你说：「做一张读书会的活动海报。」→ 它给构图：左上标题、右下信息区、中间留白给视觉焦点，输出 HTML 版可直接转图。",
+  "tips": "①文字信息别超过 3 层级。②海报先黑白稿确认构图再上色。③输出尺寸按投放渠道定。",
+  "alt": "algorithmic-art",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "algorithmic-art",
+  "folder": "04-设计视觉",
+  "level": 1,
+  "desc": "用 p5.js 生成艺术图形",
+  "when": "做视觉素材",
+  "intro": "用 p5.js 写生成艺术：粒子系统、噪声流场、几何图案、交互画布。特点是「参数化」——改几个数字就能产出无数变体，适合做系列视觉素材。",
+  "good": "背景图、装饰性视觉；封面图案；数据可视化的艺术化表达。",
+  "bad": "艺术性看参数手感，出好图要反复调；性能敏感场景（移动端大面积粒子）要控制数量。",
+  "example": "你说：「要一张流动线条的背景图，绿色系。」→ 它写 p5.js 脚本，噪声驱动的线条流动，你调 seed 参数产出不同变体。",
+  "tips": "①固定 seed 可复现同款图。②导出高分辨率时注意画布尺寸与性能。",
+  "alt": "canvas-design",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "theme-factory",
+  "folder": "04-设计视觉",
+  "level": 1,
+  "desc": "生成主题配色方案",
+  "when": "定品牌色",
+  "intro": "主题配色生成：给一个主色或情绪关键词，产出完整色板——主色阶（100 到 900）、语义色（成功/警告/错误）、暗色模式映射、CSS 变量输出。",
+  "good": "新项目定色板；深浅双主题适配；换肤系统。",
+  "bad": "和 frontend-design 功能有重叠（那边偏整体视觉）；无障碍对比度要它输出后自行验证；品牌色已有时应基于品牌色扩展。",
+  "example": "你说：「主色是 #2f6f4f，给我一套完整的色板，要暗色模式。」→ 它产出 9 阶绿色 + 4 个语义色 + 暗色变量表，直接可贴进代码。",
+  "tips": "①先验证主色和文字的对比度过 4.5:1。②语义色别和品牌色打架。",
+  "alt": "frontend-design",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "slack-gif-creator",
+  "folder": "04-设计视觉",
+  "level": 1,
+  "desc": "生成 Slack 表情 GIF",
+  "when": "用 Slack 的团队",
+  "intro": "Slack 表情 GIF 生成：把文字、简单动画做成 emoji 尺寸（128px）的 GIF。小众但好玩的团队文化工具。",
+  "good": "团队 Slack 的自定义表情包；发布通知的视觉强化。",
+  "bad": "只在用 Slack 的团队有用；GIF 帧数多体积大；需要本机渲染环境。",
+  "example": "你说：「做一个部署成功的庆祝表情。」→ 它产出火箭升起的小 GIF。",
+  "tips": "①保持简单，emoji 尺寸复杂内容看不清。②团队文化工具，别太认真。",
+  "alt": "无",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "brand-guidelines",
+  "folder": "06-企业职能",
+  "level": 2,
+  "desc": "把品牌规范（色/字/语气）落到每份产出",
+  "when": "公司有 VI 规范时",
+  "intro": "品牌规范落地：把你的 VI 手册（色值、字体、logo 使用规则、语气）喂给它，之后产出的任何内容（文档、PPT、网页、图）都按规范来。是「让 AI 记住你的品牌」的技能。",
+  "good": "公司有 VI 手册想强制执行；多人产出风格漂移；对外物料一致性。",
+  "bad": "先要有成文的规范文件；规范更新后要重新喂；语气类规则靠 AI 理解，会有偏差。",
+  "example": "你说：「这是我们的 VI，之后所有产出按这个来。」→ 它记住色值和字体，之后生成 PPT 自动用品牌色和正确字体。",
+  "tips": "①规范文件写成 AI 好读的结构。②每季度校对一次产出是否符合规范。",
+  "alt": "internal-comms · theme-factory",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "internal-comms",
+  "folder": "06-企业职能",
+  "level": 2,
+  "desc": "内部通知、周报、公告的写法",
+  "when": "做内部沟通",
+  "intro": "内部沟通文案：通知（结构：事由-要求-时间-联系人）、周报、公告、复盘邮件。语气正式但不官腔，废话密度低。",
+  "good": "内部通知、制度发布；跨部门协调邮件；管理层信息同步。",
+  "bad": "公司文化不同对「正式程度」要求不同；涉及人事的敏感内容自己把关。",
+  "example": "你说：「发一个系统升级通知，周六晚 10 点开始预计 2 小时。」→ 它按模板产出通知：影响范围、开始时间、预计恢复、联系人。",
+  "tips": "①通知里必须有「对员工的影响」和「需要做什么」。②敏感通知先给 HR 过目。",
+  "alt": "brand-guidelines",
+  "install": "skills add anthropics/skills"
+ },
+ {
+  "name": "baoyu-url-to-markdown",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "网页/公众号文章转成干净 Markdown",
+  "when": "收集素材时",
+  "intro": "网页转干净 Markdown：抓取正文，去掉广告、导航、评论区，保留标题层级、列表、图片、代码块。收集素材的第一步——先把网页变成 AI 能好好处理的文本。",
+  "good": "收藏好文章；把竞品页面转为分析素材；公众号文章存档；给后续技能（翻译、摘要、改写）准备输入。",
+  "bad": "付费墙和登录后内容抓不到；SPA 页面偶尔抓不全；图片存的是外链，原图挂了就没了。",
+  "example": "你说：「把这篇文章转成 Markdown 存下来。」→ 它输出干净的 .md，标题层级和列表都对。",
+  "tips": "①转完扫一眼开头结尾有没有杂质。②重要文章顺手存图存档。",
+  "alt": "baoyu-format-markdown",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-format-markdown",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "Markdown 排版美化，中英文间距、标题层级",
+  "when": "发稿前润色",
+  "intro": "Markdown 美化：中英文之间加空格、专有名词大小写规范、标题层级统一、列表符号一致、代码块补语言标注、多余空行清理。发稿前的排版工序。",
+  "good": "发布前整理自己写的或 AI 生成的内容；统一多人协作文档的风格。",
+  "bad": "规则严格，个别处可能不符合你的习惯；中英混排的专名（如「iPhone 15 Pro」）要检查。",
+  "example": "你说：「把这篇 Markdown 排版规整一下。」→ 它输出格式统一后的版本，附修改清单。",
+  "tips": "①排版前让它列出会改哪些规则，确认无误再动手。②排版是可逆的，放心试。",
+  "alt": "baoyu-markdown-to-html",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-markdown-to-html",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "转成能直接粘进公众号后台的 HTML",
+  "when": "发公众号",
+  "intro": "Markdown 转公众号 HTML：内联样式（公众号编辑器不吃外部 CSS）、图片自适应宽度、代码块可读、引用样式美化。产出的 HTML 粘进公众号后台就是排好版的，省掉 20 分钟手动排版。",
+  "good": "公众号发布前的排版；让 AI 生成的文章直接能粘后台。",
+  "bad": "公众号会过滤部分样式（动画、外部字体），粘完要预览；深色代码块在浅色主题下要确认可读。",
+  "example": "你说：「把这篇转成公众号能用的 HTML。」→ 它输出文件，你复制粘贴到编辑器，标题样式、间距、代码块都在。",
+  "tips": "①粘进后台后手机预览一遍。②图片建议先传公众号素材库再粘。",
+  "alt": "baoyu-post-to-wechat",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-xhs-images",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "小红书图文卡片：9 种风格预设、自动排版",
+  "when": "做小红书封面和内页",
+  "intro": "宝玉的小红书图文卡片生成器，是中文区完成度最高的出图技能。内置 9 种风格预设（bold 大字报、cute 可爱、retro 复古、notion 笔记风、study-notes 手账风……），自动排版标题、正文、装饰元素，产出 3:4 或 1:1 的成套图片。一条笔记 = 封面 + 6-9 张内页，风格统一、可以直接发布。支持自定义水印、字号、间距。",
+  "good": "小红书科普/干货类笔记的成套配图；知识卡片；课程宣传图；需要「看起来像认真做过设计」的图文。",
+  "bad": "依赖图像生成 API（有成本）；照片类内容不适合（它是排版卡片不是修图）；文字多的卡片在小屏上可能要手动微调字号。",
+  "example": "你说：「把这篇干货整理成小红书图文，用 notion 风格，9 张。」→ 它分段提炼要点、分配到每张卡片、按预设排版出图，末尾附发布用的文案建议。",
+  "tips": "①封面文字控制在 12 字内，内页每张一个要点。②风格先试 2-3 种再定。③导出后用手机预览一遍，电脑上看着好的手机上未必。",
+  "alt": "baoyu-cover-image · xiaohongshu-post",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-cover-image",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "单独出封面图，多套版式",
+  "when": "只缺封面时",
+  "intro": "单独出封面：多套版式模板，主标题/副标题层级分明，可指定配色和风格。只需要一张封面（而不是整套图文）时用它，比跑整套 xhs-images 快。",
+  "good": "视频封面、文章头图、课程封面；快速试多个标题的视觉版式。",
+  "bad": "版式自由度低于整套生成；超长标题要手动断行。",
+  "example": "你说：「给这篇《AI 编程入门》出 3 个不同风格的封面。」→ 它出 3 张：一张大字极简、一张图形化、一张手写风，你挑一张。",
+  "tips": "①封面标题 ≤ 15 字、副标题 ≤ 20 字。②同主题多出几版对比，别第一张就用。",
+  "alt": "baoyu-xhs-images",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-article-illustrator",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "长文自动配图，按段落识别该配什么",
+  "when": "长文配图",
+  "intro": "长文自动配图：按段落语义判断「这里需要一个示意图/一张场景图/一个流程图」，再逐段生成风格统一的插画。类型 × 风格 × 色板三维组合，避免一篇文里混搭三种画风。",
+  "good": "教程、深度文章的插图；公众号长文配图；电子书内页。",
+  "bad": "依赖图像 API；抽象概念（比如「复利思维」）配图容易词不达意；生成数量多时耗时长。",
+  "example": "你说：「给这篇 3000 字的《如何做时间管理》配 5 张插图，扁平插画风。」→ 它在「四象限法」「番茄钟」等段落各配一张，风格统一。",
+  "tips": "①先让它给「配图位置 + 配什么」的清单，确认再生成，省 API 额度。②抽象段落宁可少配。",
+  "alt": "baoyu-infographic",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-infographic",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "信息图生成，把内容变成一张图",
+  "when": "做知识卡片",
+  "intro": "信息图生成：把一段内容压成一张结构化图——自动分栏、拉重点、配图标、加数据强调。适合「一张图讲清楚一件事」的知识卡片、步骤图、对比图。",
+  "good": "知识卡片（可发小红书/朋友圈）；流程步骤图；产品卖点总结图；培训材料。",
+  "bad": "信息密度过高时会挤；复杂嵌套关系表达不了（那是流程图的活）；同样依赖图像 API。",
+  "example": "你说：「把这张攻略整理成一张信息图。」→ 它拆出「准备→执行→复盘」三栏，每栏配图标和要点，产出一张长图。",
+  "tips": "①先让它给信息结构提纲，确认了再出图。②一张图不超过 3 个层级。",
+  "alt": "baoyu-diagram · baoyu-xhs-images",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-comic",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "漫画分镜生成，画风×基调组合",
+  "when": "做知识漫画",
+  "intro": "知识漫画：画风 × 基调组合，自动写分镜脚本、生成连环画。把枯燥的内容变成「两格漫画讲明白一件事」，科普和段子都好用。",
+  "good": "科普内容的漫画化；品牌人格化内容；社群传播的小段子。",
+  "bad": "多张之间角色一致性是难点（脸会变）；生成成本高（每格都是图）；喜剧节奏需要人工把关。",
+  "example": "你说：「把『需求改了三次』画成四格漫画。」→ 它写分镜（产品经理提需求→改→再改→上线当天改回第一版）并生成四格。",
+  "tips": "①固定画风描述词提高角色一致性。②分镜脚本先确认再画。③格数少比格数多效果好。",
+  "alt": "baoyu-article-illustrator",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-image-gen",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "通用文生图，可接多种后端",
+  "when": "要配图但没图",
+  "intro": "通用文生图底座：可切换后端（OpenAI、Gemini、本地 SD），其他 baoyu 出图技能都调它。直接用时就是普通文生图，支持参考图和风格锁定。",
+  "good": "独立出图需求；给其他技能当后端；批量生成同一风格的图。",
+  "bad": "质量取决于接的后端和你的提示词；API 成本按张算；写实人像各后端政策不同。",
+  "example": "你说：「生成一张赛博朋克风格的咖啡店门头，16:9。」→ 它调当前配置的后端出图，不满意可以换后端重出。",
+  "tips": "①先跑一张确认后端和风格再批量。②提示词里写清「不要什么」和「要什么」。",
+  "alt": "baoyu-xhs-images",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-compress-image",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "批量压缩图片，控制体积",
+  "when": "发布前压图",
+  "intro": "批量压图：控制体积、保留清晰度、统一尺寸格式。发平台前的最后一道工序——平台二次压缩会把没压好的图弄糊，自己先压到临界点反而清晰。",
+  "good": "发布前批量压缩；统一一组图的尺寸；把 PNG 转 WebP 减体积。",
+  "bad": "压缩比超过 70% 明显糊；有透明通道的图转 WebP 前确认兼容。",
+  "example": "你说：「把这 20 张卡片压到每张 500KB 以内。」→ 它批量处理并报告每张的前后体积。",
+  "tips": "①小红书首图别压太狠。②批量前备份原图。",
+  "alt": "无",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-slide-deck",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "把内容做成演示文稿",
+  "when": "做分享 PPT",
+  "intro": "内容转演示文稿：给一篇文档/一个主题，自动分页、配图、生成讲稿备注。定位偏「把内容变成能讲的 PPT」，比从零做快得多。",
+  "good": "内部分享、课程讲义、培训材料；文章转演示版。",
+  "bad": "品牌级视觉和复杂动画不如设计师；正式对外提案建议用官方 pptx 精修。",
+  "example": "你说：「把这篇技术分享整理成 20 页演示稿，每页带讲稿。」→ 它分页、每页配要点和备注。",
+  "tips": "①先确认分页大纲。②讲稿备注是给演讲者看的，别印在页面上。",
+  "alt": "pptx",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-post-to-x",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "一键发 X，含草稿与定时",
+  "when": "运营 X 账号",
+  "intro": "X (Twitter) 发布自动化：创建草稿、定时发布、长文拆 thread、附图。需要 X 账号登录态。适合批量运营——一次写好几条，排期自动发。",
+  "good": "X 账号日常运营；长内容拆 thread；配合素材收集做定时排期。",
+  "bad": "自动化操作有账号风控风险（频率高会限流甚至封号）；登录态要自行配置；政策变化可能导致失效。",
+  "example": "你说：「把这三条推文存草稿，分别排在今明后三天上午九点。」→ 它写入草稿箱并排期。",
+  "tips": "①发布频率控制在人类水平。②发之前人工看一遍内容。③重要账号先小规模试。",
+  "alt": "baoyu-danger-x-to-markdown",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-post-to-wechat",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "一键发公众号",
+  "when": "运营公众号",
+  "intro": "公众号发布自动化：走草稿箱接口或后台操作，支持定时、封面设置、摘要。配合 markdown-to-html 使用体验最佳——排版好的内容直接进草稿箱。",
+  "good": "公众号日常运营；AI 批量产文后排期发布。",
+  "bad": "需要公众号后台权限（服务号要接口权限）；自动群发有合规风险，建议只进草稿箱人工群发；平台规则常变。",
+  "example": "你说：「把这篇 HTML 存到公众号草稿箱，封面用这张图。」→ 草稿箱里出现完整排版的稿件。",
+  "tips": "①只进草稿箱，群发人工点。②封面图尺寸 2.35:1。③摘要自动生成后自己再顺一遍。",
+  "alt": "baoyu-markdown-to-html",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-post-to-weibo",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "一键发微博",
+  "when": "运营微博",
+  "intro": "微博发布：支持长文（自动转图片）、九宫格图、话题标签。要微博登录态。",
+  "good": "微博运营；同步 X/公众号内容到微博。",
+  "bad": "微博限流和敏感词审核严格；长图在微博的阅读体验一般。",
+  "example": "你说：「这条内容发微博，图配九宫格。」→ 它处理图片比例、发出去。",
+  "tips": "①敏感词自己过一遍，它的判断和平台不完全一致。②九宫格第一张最重要。",
+  "alt": "baoyu-post-to-x",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-post-to-weibo"
+ },
+ {
+  "name": "baoyu-wechat-summary",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "公众号长文出摘要和要点",
+  "when": "快速读长文",
+  "intro": "公众号长文摘要：给一个链接，输出三句话总结 + 分级要点（核心论点/论据/数据）+ 关键金句。信息筛选工序——20 篇文章先用它过一遍，值得精读的再自己读。",
+  "good": "快速筛选值得精读的文章；做行业简报的素材预处理；看完写转述提纲。",
+  "bad": "摘要会漏细节和语境，重要文章还是要精读；观点类文章的摘要可能弱化论证过程。",
+  "example": "你说：「总结这 5 篇公众号文章。」→ 每篇三句话总结 + 要点清单，并标注哪几篇值得精读。",
+  "tips": "①批量处理时让它最后给一个「精读优先级排序」。②摘要只是索引，引用观点时要回原文核对。",
+  "alt": "baoyu-url-to-markdown",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-wechat-summary"
+ },
+ {
+  "name": "baoyu-translate",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "中英互译，保留格式和术语",
+  "when": "翻译文档",
+  "intro": "高质量翻译：保留 Markdown 格式、代码块不动、术语表统一、长文分段翻保持上下文。比直接扔给对话翻强在「术语一致性」和「格式零破坏」。",
+  "good": "技术文档翻译；多语言内容矩阵；翻译带大量代码/格式的文章。",
+  "bad": "文学性翻译（诗歌、双关）一般；小语种质量看模型；术语表要人工维护。",
+  "example": "你说：「把这篇英文文档翻成中文，术语按这个表来。」→ 它输出格式完整的中文版，术语前后一致。",
+  "tips": "①专业领域先给术语表。②翻完抽查首尾段。③长文分段时提醒它别翻丢段落。",
+  "alt": "baoyu-wechat-summary",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-translate"
+ },
+ {
+  "name": "baoyu-diagram",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "生成流程图、架构图",
+  "when": "文档里要配图",
+  "intro": "图表生成：流程图、架构图、时序图、甘特图。先出 Mermaid 文本（可编辑、可版本管理），再渲染成图。改起来是改文本不是改图，和代码一起进 git。",
+  "good": "技术方案文档配图；流程说明；架构评审材料。",
+  "bad": "复杂布局（上百节点）渲染会乱；视觉风格朴素，汇报级图表要美化；中文节点偶尔排版偏。",
+  "example": "你说：「把这段部署流程画成流程图。」→ 它先给 Mermaid 代码，你确认逻辑后渲染成 PNG。",
+  "tips": "①先看 Mermaid 代码再渲染，逻辑错了图就是错的。②节点超过 30 个建议拆两张。",
+  "alt": "baoyu-infographic",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-diagram"
+ },
+ {
+  "name": "baoyu-youtube-transcript",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "YouTube 视频转文稿",
+  "when": "把视频变文字素材",
+  "intro": "YouTube 视频转文稿：抓字幕或语音识别，输出带时间戳文本。后续可接翻译、摘要、文案提取。把视频内容变成可引用的文本素材。",
+  "good": "把海外教程视频转成可搜索的文档；拆解爆款视频的文案结构；做视频内容笔记。",
+  "bad": "依赖代理和字幕可得性；自动字幕有错别字；长视频分段处理慢。",
+  "example": "你说：「把这个 40 分钟教程的文稿提取出来。」→ 它输出带时间戳文稿，并标出章节节点。",
+  "tips": "①有官方字幕优先用官方的。②自动字幕先让它修一遍明显错字。③时间戳可以帮你回跳原视频。",
+  "alt": "baoyu-wechat-summary",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-youtube-transcript"
+ },
+ {
+  "name": "baoyu-danger-x-to-markdown",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "抓 X 长文转 Markdown（需登录态）",
+  "when": "存 X 上的好文章",
+  "intro": "抓 X 长文/串推转 Markdown：作者主页或单条推文链接进去，把 thread 拼成完整文章。danger 的意思是它操作你的登录态、高频使用有风控风险。",
+  "good": "收藏 X 上的长文和 thread；竞品推文分析；把推文内容转成素材。",
+  "bad": "需要 X 登录态；高频抓取会被限流甚至封号；推文删了就抓不到。",
+  "example": "你说：「把这条 thread 转成文章。」→ 它按顺序拼推文、清理转推和回复，输出 Markdown。",
+  "tips": "①控制频率，一天几条就好。②只抓公开内容，尊重版权。",
+  "alt": "baoyu-post-to-x",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-danger-gemini-web",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "调 Gemini 网页版（需登录态）",
+  "when": "没有 API Key 时",
+  "intro": "调 Gemini 网页版：没有 API Key 时用它借用网页版能力（长文、多模态）。同样要登录态、有风控。",
+  "good": "没有 API 额度时临时顶上；借用 Gemini 特有的多模态能力。",
+  "bad": "网页版有配额和风控；界面改版会失效；不适合生产依赖。",
+  "example": "你说：「用 Gemini 分析这张截图里的 UI 问题。」→ 它走网页版调用并整理结论。",
+  "tips": "①当备胎，别当主力。②敏感内容别传第三方网页。",
+  "alt": "baoyu-image-gen",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "baoyu-electron-extract",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "从 Electron 应用里提取资源",
+  "when": "拆包提取素材",
+  "intro": "Electron 应用资源提取：解包 asar、提取图标、静态资源、配置。做主题美化、素材收集、兼容性分析时用。",
+  "good": "给常用应用做主题包；提取应用内置图标素材；分析应用结构。",
+  "bad": "仅限自己拥有或有授权的应用，商用分发侵权；asar 加密的应用拆不了。",
+  "example": "你说：「把这个应用的图标都提取出来。」→ 它解包输出 assets 目录按尺寸整理好。",
+  "tips": "①提取的素材只用于个人研究。②解包前备份原文件。",
+  "alt": "无",
+  "install": "npx skills add JimLiu/baoyu-skills --skill baoyu-electron-extract"
+ },
+ {
+  "name": "baoyu-skills",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "宝玉整套技能的原始仓库快照",
+  "when": "想一次看全",
+  "intro": "宝玉整套技能的原始仓库快照（v2.5.2）。日常装单个技能就行，这个整包是给想看源码、想自己改、或想一次性离线拥有全部的人准备的。",
+  "good": "离线环境一次装齐；学习 skill 的目录组织方式；基于它二次开发。",
+  "bad": "整包 400+ 文件，别整个塞进 skills 目录（description 爆炸）；正常按需装单个技能。",
+  "example": "你说：「我想看看 xhs-images 的排版规则是怎么写的。」→ 打开包内 references/ 目录直接读。",
+  "tips": "①只复制你需要的单个技能目录去用。②更新以 GitHub 仓库为准。",
+  "alt": "release-skills",
+  "install": "git clone（整仓快照，日常装单个技能即可）"
+ },
+ {
+  "name": "release-skills",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "发布/更新整套 skill 的流程",
+  "when": "自己维护技能库",
+  "intro": "整套 skill 的发布流程管理：版本号、changelog、批量推送。给「自己维护一套技能库」的人用，个人用户用不上。",
+  "good": "自己开发并维护多个 skill 的发布；团队内部技能库管理。",
+  "bad": "个人单技能用户用不到；需要 git 工作流配合。",
+  "example": "你说：「发布这套技能的新版本。」→ 它整理变更、升版本号、生成 changelog。",
+  "tips": "①先在测试环境验证再发。②changelog 写人话。",
+  "alt": "writing-skills",
+  "install": "skills add JimLiu/baoyu-skills"
+ },
+ {
+  "name": "xiaohongshu-post",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "小红书笔记：标题×3 + 封面文案 + 正文 + 标签",
+  "when": "接小红书代写单",
+  "intro": "小红书笔记生产机：输入一个主题，输出标题×3（各自不同的钩子类型：悬念/数字/痛点）+ 封面文案 + 正文 + 话题标签。正文按「钩子开头 → 分点干货 → 互动引导」结构，自带 emoji 和分段。是直接能交付的完整度，不是提纲。",
+  "good": "接小红书代写单；自己账号的日常产文；标题灵感枯竭时批量出候选。",
+  "bad": "通用模板味需要你改出个人语气；数据类内容它可能编，数字要你提供；平台热点词它不知道，要你给。",
+  "example": "你说：「写一篇关于『新手学做图』的笔记，目标粉丝是宝妈。」→ 它出 3 个标题（如「宝妈也能 5 分钟学会！做图不求人」）、正文按场景写、配 5 个话题标签。",
+  "tips": "①标题自己再顺一遍口语感。②正文里 AI 编的「我的经历」要改。③标签用平台当下热门的，别照抄它的。",
+  "alt": "baoyu-xhs-images · xhs-claude-skills",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "wechat-article",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "公众号长文：标题×3 + 提纲 + 全文 + 合规检查",
+  "when": "接公众号代写单",
+  "intro": "公众号长文：3 个候选标题 + 提纲 + 全文 + 合规检查（敏感词、绝对化用语、医疗/金融类违禁表述）。结构是「痛点开场 → 分析 → 方案 → 总结」，适合干货文和观点文。",
+  "good": "接公众号代写单；知识付费类内容；企业号运营。",
+  "bad": "长文一次性生成质量中段易稀释，建议按提纲分段写；观点文需要你自己的立场，AI 给的是框架；合规检查只是初筛。",
+  "example": "你说：「写一篇 2000 字的《普通人怎么用 AI 副业》，风格接地气。」→ 先给提纲，确认后分段写，最后跑合规检查输出报告。",
+  "tips": "①分段写：先提纲确认，再逐段生成，质量比一次出全文高。②案例和数字自己核实。③合规报告必须人工复核。",
+  "alt": "baoyu-post-to-wechat",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "douyin-koubo",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "抖音口播稿，带节奏和钩子",
+  "when": "做口播视频",
+  "intro": "抖音口播稿：前 3 秒钩子（反问/冲突/悬念）、全程短句口语、每 15 秒一个信息点防划走、结尾引导评论。给的是「能直接对着念」的稿子，语气词、停顿都标好了。",
+  "good": "口播视频脚本；带货文案；知识类短视频。",
+  "bad": "书面稿念出来就是不对劲，要按口语再改；热点梗它不熟，需要你加；时长估算和实际口播速度有偏差。",
+  "example": "你说：「写一条 60 秒的口播，讲『为什么你的简历没人回』。」→ 它给钩子 + 4 个信息点 + 结尾提问，标好每段秒数。",
+  "tips": "①念一遍数秒数，超时就砍信息点。②钩子 3 秒内必须出现「你」。③发布前用抖音的热点话题校正用词。",
+  "alt": "wechat-article",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "resume",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "简历优化，按岗位改措辞",
+  "when": "接简历单",
+  "intro": "简历优化：按目标岗位 JD 重写措辞（动词开头、量化成果）、调整模块顺序（应届生突出教育，社招突出项目）、删冗余信息。产出「改前/改后/为什么」三栏对照，你自己决定改不改。",
+  "good": "接简历优化单；投递前针对性改版；校招和社招通用。",
+  "bad": "不能编造经历，只改表达——空的经历改不出花来；量化数字要你提供；不同岗位要分别优化不能一份打天下。",
+  "example": "你说：「这是我的简历和目标 JD，帮我优化。」→ 它输出对照表：「负责运营」改成「独立运营 3 个社群，月均触达 1.2 万人」，并解释为什么这么改。",
+  "tips": "①数字自己提供，别让 AI 编。②对照表逐条决定，别全盘接受。③投递前导出 PDF 检查排版。",
+  "alt": "weekly-report",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "weekly-report",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "周报：把流水账整理成有重点的汇报",
+  "when": "写周报",
+  "intro": "周报整理：把流水账式的工作记录变成「本周结果（可量化）→ 进行中 → 风险/需要支持 → 下周计划」。突出产出而不是苦劳，领导一眼看到重点。",
+  "good": "周报、双周报、月报；项目阶段性汇报。",
+  "bad": "不知道你的领导看重什么维度，要你给口径；流水账太碎它可能漏合并同类项。",
+  "example": "你说：「把这些琐碎记录整理成周报。」→ 它合并同类项：「改了 3 个 bug + 写了 2 个接口」合并成「完成订单模块 60% 开发，无阻塞」，风险项单独列出。",
+  "tips": "①告诉它汇报对象的偏好（有的爱数据，有的爱结论）。②「需要支持」一栏别空着，这是争取资源的地方。",
+  "alt": "meeting-notes",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "meeting-notes",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "会议纪要：结论、待办、负责人",
+  "when": "会后整理",
+  "intro": "会议纪要：把录音转写或聊天记录压成「结论 → 待办事项（负责人+截止时间）→ 遗留问题」。把讨论过程全部删掉，只留决定和行动。",
+  "good": "会后纪要；客户沟通记录；项目周会。",
+  "bad": "转写文本质量差时它猜不准发言人；跨多议题的长会要分段处理；遗漏的待办它不知道。",
+  "example": "你说：「这是 90 分钟会的转写，出纪要。」→ 它输出一页纸：5 个决议、8 条待办（每条带负责人和期限）、2 个未达成共识的问题。",
+  "tips": "①转写文本先标注发言人，纪要质量翻倍。②待办事项自己核对一遍责任人和时间。③纪要发出去前让参会人确认。",
+  "alt": "weekly-report",
+  "install": "skills add LLL-178/cn-skills"
+ },
+ {
+  "name": "xhs-claude-skills",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "小红书全流程：选题→文案→配图→发布",
+  "when": "做号全流程",
+  "intro": "小红书全流程：选题（刷热点找灵感）→ 文案（标题正文标签）→ 配图（生成卡片）→ 发布辅助。是流程套件，单环节深度不如专精技能，胜在不用拼装。",
+  "good": "自己运营账号的全流程辅助；不熟悉小红书生态的人快速上手。",
+  "bad": "发布环节依赖平台规则，自动化有封号风险；选题需要平台数据源，它给的方向仅供参考。",
+  "example": "你说：「帮我做一篇关于秋装搭配的笔记，从选题到出图。」→ 它按流程走一遍，产出完整笔记包。",
+  "tips": "①发布环节建议人工操作。②选题结合自己的账号定位。",
+  "alt": "xiaohongshu-post · baoyu-xhs-images",
+  "install": "git clone"
+ },
+ {
+  "name": "x-skills",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "X 内容流水线：素材→选题→推文→草稿箱",
+  "when": "运营 X",
+  "intro": "X 内容流水线：自动收集素材（按关键词抓推文）→ 筛选选题 → 创作推文 → 存草稿箱。做海外账号或需要持续信息输入的账号时用。",
+  "good": "X 账号日常运营；行业情报的自动收集；内容排期。",
+  "bad": "需要 X 登录态和 API 配置；素材版权要注意（转推标注）；英语内容质量看你给的语料。",
+  "example": "你说：「每天收集 AI 领域的热门推文，筛 3 条做素材。」→ 它按设定跑，产出素材清单供你挑选。",
+  "tips": "①收集频率控制，别太像机器人。②素材引用注明来源。",
+  "alt": "baoyu-post-to-x",
+  "install": "git clone"
+ },
+ {
+  "name": "wechat-claude-code",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "把个人微信接进 Claude Code",
+  "when": "微信自动化",
+  "intro": "把个人微信接进 Claude Code：在微信里收发消息、让 AI 回复、查记录。本质是消息桥接，风险自负。",
+  "good": "把微信当 AI 入口；个人助理场景。",
+  "bad": "个人微信自动化违反平台规则，封号风险真实存在；消息误发无法撤回的损失自负；仅限自己的号。",
+  "example": "你说：「配置微信接入。」→ 按仓库说明配置登录态后，在微信里 @ AI 即可对话。",
+  "tips": "①真要用就准备小号。②别自动化群发。③重要对话人工回。",
+  "alt": "无",
+  "install": "git clone"
+ },
+ {
+  "name": "claude-skill-douyin",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "抖音视频解析、转录、运营分析、写飞书",
+  "when": "拆解同行视频",
+  "intro": "抖音视频解析：给视频链接，下载、转录文字、输出运营分析（内容结构、钩子位置、互动点）、结果写飞书文档。拆解爆款、做内容研究的工具。",
+  "good": "拆解同行爆款的结构；内容复盘；团队素材库建设。",
+  "bad": "仅限公开内容的合规使用；下载的视频别二次发布；转录有错别字。",
+  "example": "你说：「解析这条 200 万赞的视频。」→ 它输出：文字稿 + 结构分析（钩子在 0-3 秒、每 10 秒一个反转）+ 可复用的公式总结。",
+  "tips": "①分析结论是模式提炼，不是保证成功的公式。②注意版权，引用要授权。",
+  "alt": "bozhu-skill",
+  "install": "git clone"
+ },
+ {
+  "name": "bozhu-skill",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "输入博主链接，抓视频提炼创作方法（仓库已 404）",
+  "when": "参考思路",
+  "intro": "抖音博主蒸馏：输入博主主页链接，抓其视频、OCR/语音分析，提炼选题方向、内容套路、更新节奏。原仓库已 404，此目录只有思路说明，按它自己实现。",
+  "good": "系统研究一个博主的内容方法；对标账号分析。",
+  "bad": "仓库已失效，需要按说明自行实现；抓取行为注意合规。",
+  "example": "按 README 的思路自己写脚本，或用 claude-skill-douyin 替代。",
+  "tips": "①同类分析工具优先用 claude-skill-douyin。②研究结论是参考不是模板。",
+  "alt": "claude-skill-douyin",
+  "install": "git clone"
+ },
+ {
+  "name": "zh-code-reviewer",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "中文代码评审意见，说人话",
+  "when": "中文团队 review",
+  "intro": "中文代码评审：指出问题 → 解释为什么是问题 → 给修改示例。语气克制、说人话，没有英文 review 里常见的攻击性反问。适合国内团队日常使用。",
+  "good": "日常 code review；给 junior 的修改意见；AI 生成代码的二次审查。",
+  "bad": "深度依赖具体框架的细节可能漏；风格意见（命名、拆分）和正确性意见混在一起，要分开看。",
+  "example": "你说：「review 这个 PR。」→ 它输出分级意见：红=必须改（SQL 注入风险）、黄=建议（这个循环可以批量查询）、绿=口味（命名偏好），每条带代码示例。",
+  "tips": "①红色项必须修，黄色讨论，绿色随缘。②让它区分「事实错误」和「风格偏好」，别被风格意见吓到。",
+  "alt": "requesting-code-review",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "zh-docgen",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "写中文技术文档",
+  "when": "补文档",
+  "intro": "中文技术文档生成：接口文档（参数表、错误码）、使用说明（安装→配置→示例）、架构说明（模块职责+数据流）。按国内团队习惯分节，直接能进 wiki。",
+  "good": "补缺失的项目文档；接口对外发布前；新成员入职材料。",
+  "bad": "生成的示例代码要实际跑过；架构理解错了文档就全错，先给它讲清楚系统。",
+  "example": "你说：「给这个接口写文档。」→ 它读代码输出：功能说明、参数表、成功/失败示例、注意事项。",
+  "tips": "①让它先复述一遍接口行为，确认理解对了再写。②文档里的示例让它真的跑一遍。",
+  "alt": "zh-readme",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "zh-readme",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "生成中文 README",
+  "when": "开源项目",
+  "intro": "中文 README 生成：项目简介（一句话+三行详情）、安装步骤、快速上手、配置说明、常见问题。开源项目和团队内部项目都适用。",
+  "good": "新开源项目的 README；内部工具补文档；项目交接。",
+  "bad": "「为什么用它」部分需要你的卖点提炼；徽章、截图要自己配。",
+  "example": "你说：「给这个工具写个 README。」→ 它读代码和 package.json，输出完整 README，快速上手部分可以直接复制运行。",
+  "tips": "①简介第一句决定别人读不读下去，多改几版。②快速上手部分的命令逐条验证。",
+  "alt": "zh-docgen",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "test-generator",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "给现有代码补测试",
+  "when": "老项目加测试",
+  "intro": "给已有代码补测试：先读实现理解行为，再按分支覆盖写用例（正常流、边界、异常），标出「测不了/不值得测」的部分。老项目救星——上线多年没测试的模块，一次补齐。",
+  "good": "老项目补测试；发布前为关键路径加保险；接手无测试的代码。",
+  "bad": "为存量代码硬凑的测试可能只验证了实现而不是意图；私有方法测试价值低；测试本身的维护成本要有预期。",
+  "example": "你说：「给这个支付模块补单测。」→ 它产出 12 个用例：正常支付、金额为 0、负数、并发重复、回调丢失……并注明每个测的是什么行为。",
+  "tips": "①重点让它测「行为」而不是「实现」。②覆盖不了的地方让它明说。③跑一遍确认全绿再合入。",
+  "alt": "tdd",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "security-audit",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "安全审计：注入、越权、泄露",
+  "when": "上线前",
+  "intro": "安全审计：SQL 注入、XSS、越权访问、敏感信息硬编码、依赖漏洞、配置错误。按严重程度排序，每条带漏洞代码位置和修复示例。静态审查，产出可直接当整改清单用。",
+  "good": "上线前安全自查；接手老项目的安全摸底；等保/合规前的预检。",
+  "bad": "静态审查不是渗透测试，跑不起来的攻击路径发现不了；业务逻辑漏洞需要它理解业务才看得出来；误报存在，逐条确认。",
+  "example": "你说：「审计这个 Web 项目。」→ 它输出分级报告：红=硬编码数据库密码（config.py 第 12 行）、红=用户查询未校验归属（越权）、黄=依赖 log4j 版本有 CVE……",
+  "tips": "①红色项必须修完再上线。②修复后让它复查一遍。③重要系统另请专业渗透测试，这只是第一道网。",
+  "alt": "dep-auditor",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "refactor-advisor",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "重构建议（与 improve-codebase-architecture 重叠）",
+  "when": "重构前",
+  "intro": "重构建议：扫描重复代码、超长函数、深嵌套、坏命名，给「分几步改、每步怎么验证」的方案。定位是轻量级重构建议，大架构问题用 improve-codebase-architecture。",
+  "good": "日常重构规划；code review 后的整改；代码异味清理。",
+  "bad": "和 improve-codebase-architecture 功能重叠，架构级问题后者更细；建议是否值得做要结合业务节奏。",
+  "example": "你说：「这个文件 800 行了，怎么拆？」→ 它建议按职责拆成 3 个模块，给出每步的迁移顺序和回归验证方法。",
+  "tips": "①重构前确保有测试兜底。②一次只做一种类型的重构。",
+  "alt": "improve-codebase-architecture",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "perf-profiler",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "性能分析，找瓶颈",
+  "when": "页面卡、接口慢",
+  "intro": "性能分析：热点函数定位、慢查询识别、内存泄漏线索、渲染性能（前端）。给优化建议和前后对比方案。需要你提供 profile 数据或可复现的场景。",
+  "good": "接口慢、页面卡的排查；优化前建立基线；验证优化效果。",
+  "bad": "它分析你给的数据，采集环节（跑 profiler）还得靠人；性能问题往往需要压测验证，静态分析不够。",
+  "example": "你说：「这个接口 800ms，帮我分析。」→ 看了代码和慢查询日志后指出：N+1 查询（循环里查库 50 次）+ 每次都序列化完整对象，给出批量查询改造方案和预估收益。",
+  "tips": "①先给它 profile 数据或慢日志，别让它凭代码猜。②每次只改一个变量，否则说不清谁起的作用。",
+  "alt": "log-analyzer",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "log-analyzer",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "日志分析，找异常模式",
+  "when": "线上排障",
+  "intro": "日志分析：按时间线还原事件、聚类异常模式、找首次出错点、定位传播链。给它原始日志（或采样），它给你「发生了什么、从哪开始、影响范围」。",
+  "good": "线上故障排查；日志审计；用户反馈的偶发问题定位。",
+  "bad": "日志格式乱时先让它写解析脚本；海量日志要先采样；隐私字段记得脱敏再给。",
+  "example": "你说：「这是昨晚的日志，用户反馈支付失败。」→ 它按时间线还原：22:31 三次重试失败 → 上游网关超时 → 更早有一条配置变更，把你的注意力引到配置变更上。",
+  "tips": "①给它「正常时」和「出问题后」的日志对比，模式差异一眼可见。②敏感信息先脱敏。",
+  "alt": "systematic-debugging",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "error-translator",
+  "folder": "03-中文内容",
+  "level": 3,
+  "desc": "把报错翻译成人话并给修法",
+  "when": "看不懂报错时",
+  "intro": "报错翻译：把一长串堆栈翻译成「这条错误在说什么 → 最常见的 3 个原因 → 每个原因怎么确认 → 建议先查哪个」。新手最需要的技能——看不懂报错时它是救命稻草。",
+  "good": "看不懂报错时；新人上手期；英文报错阅读障碍。",
+  "bad": "罕见错误的「常见原因」可能不适用你的场景；堆栈里的业务代码它不认识，要给上下文。",
+  "example": "你说：「这个报错什么意思？」→ 它说：这是数据库连接超时。常见原因：连接池耗尽、网络问题、数据库挂了。建议先查连接池配置，你的代码里最大连接数是 5 而并发有 20。",
+  "tips": "①把完整报错和相关代码都给它。②按它给的顺序查，别跳步。",
+  "alt": "log-analyzer · systematic-debugging",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "i18n-helper",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "国际化：抽文案、管语言包",
+  "when": "做多语言",
+  "intro": "国际化：扫出硬编码文案、抽取成语言包、生成 key 命名、检查漏翻和占位符错位（{name} 顺序在不同语言里不同）。前端做完想出海时必经的一站。",
+  "good": "项目国际化改造；多语言文件维护；翻译交接给译员前的准备。",
+  "bad": "文案截断问题（德语比英语长 30%）要在 UI 层验证；RTL 语言（阿拉伯语）布局要单独处理；翻译质量靠译员。",
+  "example": "你说：「把这个项目文案抽成 i18n。」→ 它扫出 214 处硬编码、生成 zh.json/en.json、标注 6 处占位符顺序要按目标语种调整。",
+  "tips": "①key 命名按「页面.模块.用途」层次走。②上线前让母语者过一遍核心页面。",
+  "alt": "无",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "github-actions-gen",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "生成 CI 流水线",
+  "when": "配 CI",
+  "intro": "CI 流水线生成：按项目类型（Node/Python/Go）生成 GitHub Actions 配置——装依赖、跑测试、构建、发布、缓存依赖提速。生成的配置可直接跑。",
+  "good": "新项目配 CI；老项目迁移到 Actions；给流水线加缓存和矩阵测试。",
+  "bad": "密钥管理要你自己配（它只写占位）；私有依赖源要另配；跑不通的 CI 要看日志调。",
+  "example": "你说：「给这个 Node 项目配 CI，PR 时跑 lint+test，main 合并自动发布。」→ 它生成 workflow 文件，含缓存和矩阵（多 Node 版本）。",
+  "tips": "①先本地跑通 lint/test 再上 CI。②密钥用 GitHub Secrets，别写进文件。",
+  "alt": "git-workflow",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "git-workflow",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "Git 分支与提交规范",
+  "when": "团队协作",
+  "intro": "Git 分支与提交规范：分支命名（feature/xxx）、commit message（Conventional Commits）、合并策略（squash or merge）、发布分支流程。给团队统一用，也治 AI 生成的「update」式提交信息。",
+  "good": "团队 Git 规范落地；自动化 release note 的前置；规范新成员习惯。",
+  "bad": "规范要团队共识才有意义；历史提交不合规范的没法追溯修正。",
+  "example": "你说：「把我们团队的 Git 规范写成文档。」→ 它产出分支模型图 + commit 格式 + 示例，可以直接贴进 wiki。",
+  "tips": "①commit 格式定了就用工具（commitlint）强制，别靠自觉。②合并策略全团队统一。",
+  "alt": "changelog-gen",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "eslint-fix",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "修 lint 报错",
+  "when": "提交前",
+  "intro": "修 lint 报错：能自动修的自动修（格式、引号、分号），需要判断的给原因和改法（未使用变量是删还是留）。交付「修完的代码 + 修了什么清单 + 为什么这么修」。",
+  "good": "提交前清零 lint 报错；接手老项目的海量 lint 报错分批清；统一团队代码风格。",
+  "bad": "「为了过 lint 而改坏逻辑」是真实风险，涉及判断的修改要 review；不同项目规则不同。",
+  "example": "你说：「这 300 条 lint 报错帮我清了。」→ 它先自动修 240 条格式类，剩下 60 条逐条给判断建议（这个变量删了会不会影响 XX），你确认后它再改。",
+  "tips": "①涉及逻辑的修改逐条确认。②清完后让 CI 再跑一遍。",
+  "alt": "git-workflow",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "env-manager",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "环境变量管理",
+  "when": "多环境部署",
+  "intro": "环境变量管理：整理散落的配置、生成 .env.example、检查缺失项、区分 dev/staging/prod、提醒危险配置（生产密钥出现在代码里）。",
+  "good": "新环境搭建时对齐配置；多环境部署；交接项目时整理配置文档。",
+  "bad": "密钥本身不该进任何仓库，它只能提醒不能替你保管；云平台的配置中心要另接。",
+  "example": "你说：「帮我把项目的环境变量整理一下。」→ 它扫代码里的 process.env，生成 .env.example（含每个变量的用途注释），标出 3 个在代码里用到但文档里没有的变量。",
+  "tips": "①.example 文件进仓库，真 .env 绝不进。②生产密钥用平台的密钥管理，别放文件。",
+  "alt": "security-audit",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "ds-mapper",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "数据结构映射/转换",
+  "when": "字段对不上",
+  "intro": "数据结构映射：两个系统的字段对不上（A 叫 user_id，B 叫 uid，类型还不一样）时，生成转换函数、类型映射表、边界情况处理（null、精度、时区）。",
+  "good": "系统对接；数据迁移；前后端字段不一致。",
+  "bad": "精度丢失（金额用浮点）这种坑它不一定提醒到位；转换函数要单元测试覆盖边界。",
+  "example": "你说：「A 系统的数据要导进 B，字段帮我对一下。」→ 它产出映射表（含类型转换规则）+ 转换代码 + 12 条边界用例。",
+  "tips": "①金额永远用字符串或整数分，别用浮点。②映射表让双方确认后再写代码。",
+  "alt": "api-tester",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "dep-auditor",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "依赖审计：漏洞、过期、体积",
+  "when": "升级前",
+  "intro": "依赖审计：安全漏洞（CVE）、过期版本、体积贡献、许可证冲突（GPL 传染）。升级建议按风险分级——patch 直接升，major 要评估。",
+  "good": "升级前评估；供应链安全检查；新项目选型时看许可证。",
+  "bad": "major 升级的 breaking change 要看 changelog 逐条评估；体积优化和稳定性冲突时要权衡；许可证问题法务说了算。",
+  "example": "你说：「这个项目的依赖健康吗？」→ 它输出：2 个有 CVE 的依赖（附 CVE 编号和修复版本）、3 个两年没更新的（建议替换方案）、1 个 GPL 许可证需要注意。",
+  "tips": "①CVE 项立即修。②major 升级在分支上做，全量测试过再合。③许可证问题问法务，别自己拍板。",
+  "alt": "security-audit",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "db-migrator",
+  "folder": "03-中文内容",
+  "level": 1,
+  "desc": "数据库迁移脚本",
+  "when": "改表结构",
+  "intro": "数据库迁移：生成 up/down 脚本（可回滚）、检查兼容性（加列会不会锁表）、数据迁移的批处理方案、回滚预案。改表结构前的一道保险。",
+  "good": "加字段、改类型、拆表；数据迁移（老表到新表）；上线前的 DDL 评审。",
+  "bad": "「加列锁表」这类风险因数据库版本而异，它给的结论要对照你的版本确认；生产操作永远先备份。",
+  "example": "你说：「给 users 表加 phone 字段。」→ 它生成迁移脚本 + 回滚脚本，并提醒：表有 800 万行，MySQL 5.7 加列会锁表，建议用 pt-online-schema-change。",
+  "tips": "①生产库操作前手动备份。②迁移脚本先在预发跑。③回滚脚本也要测试。",
+  "alt": "api-tester",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "changelog-gen",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "从 commit 生成更新日志",
+  "when": "发版",
+  "intro": "从 commit 历史生成用户视角的更新日志：按「新功能/修复/优化/破坏性变更」分类，把「fix: null check in parser」翻译成「修复了某些格式解析失败的问题」。release note 不再是程序员黑话集。",
+  "good": "发版时生成 release note；给用户看的应用更新说明；内部版本的变更追踪。",
+  "bad": "commit message 质量差时生成的内容也差（垃圾进垃圾出）；「用户视角」的翻译需要你把关。",
+  "example": "你说：「根据最近的 commit 生成 v2.3 的更新日志。」→ 它输出分类清单，并把「重构了状态管理」写成「解决了部分场景下页面卡顿的问题」。",
+  "tips": "①日常 commit 写规范（Conventional Commits），日志自动就好。②破坏性变更必须显眼标注。",
+  "alt": "git-workflow",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "api-tester",
+  "folder": "03-中文内容",
+  "level": 2,
+  "desc": "接口测试：写用例、跑断言",
+  "when": "后端联调",
+  "intro": "接口测试：根据接口定义（代码或 OpenAPI）生成用例（正常、边界、鉴权、并发），写成可运行的脚本，跑完输出报告。后端联调和回归的效率工具。",
+  "good": "新接口冒烟；接口回归；联调前先自测一轮。",
+  "bad": "测试环境和生产数据隔离要确认；鉴权 token 要你提供；异步接口（回调）测试要额外设计。",
+  "example": "你说：「给这个下单接口写测试。」→ 它生成 15 个用例：正常下单、库存不足、重复提交、并发下单、token 过期……脚本可跑，输出通过率报告。",
+  "tips": "①鉴权和环境变量先配好。②并发用例在测试环境单独跑，别打生产。",
+  "alt": "ds-mapper",
+  "install": "skills add laolaoshiren/claude-code-skills-zh"
+ },
+ {
+  "name": "scientific-agent-skills",
+  "folder": "05-科研",
+  "level": 2,
+  "desc": "135 个科研 skill，跨 10 学科，含可执行脚本",
+  "when": "做科研分析",
+  "intro": "科研技能合集：135 个 skill 覆盖 10 个学科。每个都是能跑的脚本不是提示词——生信 21 个（单细胞 RNA 分析、差异表达、系统发育树）、化学 10 个（RDKit 分子操作、分子动力学）、ML 16 个（PyTorch Lightning 模板、贝叶斯）、可视化 16 个（Matplotlib 出版级配置、地理空间）、科学数据库 6 个（统一接口查 PubChem、UniProt、KEGG 等 100 多个库）、科学交流 20 个（文献综述流程、同行评审应对、论文图表规范）。",
+  "good": "研究生和博士的日常分析；跨学科数据处理；论文图表制作；批量查库。",
+  "bad": "依赖对应学科的 Python 环境（生物信息要装一大堆）；按学科挑装，全装会互相干扰；结果用于论文前务必人工验证方法学。",
+  "example": "你是做单细胞 RNA 的：「帮我做标准 Seurat 流程。」→ 调用对应脚本跑 QC、归一化、聚类、UMAP，每步输出图表和参数记录。",
+  "tips": "①装 3-5 个本学科的，别全装。②脚本跑的结果要理解参数含义，别黑盒交论文。③数据库查询注意 API 限流。",
+  "alt": "无",
+  "install": "git clone"
+ },
+ {
+  "name": "hyperframes",
+  "folder": "07-视频与网页",
+  "level": 2,
+  "desc": "用代码生成视频和动画（HeyGen 出品）",
+  "when": "做宣传片",
+  "intro": "代码化视频生产：用 JS 描述时间轴、图层、转场、字幕，程序渲染成视频。HeyGen 出品，特点是「视频即代码」——可版本管理、可参数化批量生成（改个变量名就能出一套定制视频）。",
+  "good": "批量生产模板化视频（产品介绍、课程）；数据驱动的个性化视频（每人一份）；动效演示。",
+  "bad": "渲染耗时（复杂动画分钟级）；学习成本高（要理解时间轴编程）；纯真人实拍场景不适用。",
+  "example": "你说：「用我们的数据给 100 个客户各生成一段专属年报视频。」→ 它读数据逐个渲染，客户名字和数字各不相同。",
+  "tips": "①先用低分辨率预览确认，再渲染高清。②模板化场景才值得，一次性视频用剪辑软件。",
+  "alt": "remotion-best-practices · ai-video-generation",
+  "install": "skills add heygen-com/hyperframes"
+ },
+ {
+  "name": "media-use",
+  "folder": "07-视频与网页",
+  "level": 1,
+  "desc": "调用图/音/视频素材",
+  "when": "配素材",
+  "intro": "媒体素材调用：图片、音频、视频的裁剪、拼接、转码、字幕烧录、格式转换。ffmpeg 的 AI 前端——你用自然语言说需求，它生成命令并执行。",
+  "good": "视频剪辑的基础操作；批量转码；给视频配字幕。",
+  "bad": "ffmpeg 本身要装；大文件处理慢；复杂特效（转场、调色）命令很长容易出错。",
+  "example": "你说：「把这个视频压到 50MB 以内，画质尽量保。」→ 它算码率、跑 ffmpeg、报告前后体积。",
+  "tips": "①大文件先截一小段试参数。②字幕烧录前确认字体版权。",
+  "alt": "hyperframes",
+  "install": "skills add heygen-com/hyperframes"
+ },
+ {
+  "name": "ai-video-generation",
+  "folder": "07-视频与网页",
+  "level": 2,
+  "desc": "文生视频",
+  "when": "要视频素材",
+  "intro": "文生视频：一句话或一张图生成短视频片段。依赖外部视频生成 API（按量付费），skill 本身管流程：提示词优化、多段拼接、参数选择。",
+  "good": "短视频素材生成；概念演示；动态背景。",
+  "bad": "AI 视频的一致性（角色、风格跨帧）仍是行业难题；成本按秒计费不便宜；生成结果不可预测，要多抽卡。",
+  "example": "你说：「生成一段机器人写信的视频。」→ 它优化提示词（运镜、光照、风格）后调 API，产出几个候选。",
+  "tips": "①先小尺寸低质量试成本。②商用确认平台授权条款。③角色一致性场景要用参考图功能。",
+  "alt": "hyperframes · baoyu-image-gen",
+  "install": "skills add gencraft-labs/skills"
+ },
+ {
+  "name": "ai-image-generation",
+  "folder": "07-视频与网页",
+  "level": 2,
+  "desc": "文生图",
+  "when": "要图片素材",
+  "intro": "文生图：多后端可切换（OpenAI、Gemini、本地），支持参考图引导、风格锁定、批量出图。和 baoyu-image-gen 功能重叠，选一个用。",
+  "good": "配图素材；概念探索；风格试验。",
+  "bad": "商用版权要看平台条款；写实人脸的政策限制；文字渲染在图里容易错。",
+  "example": "你说：「出一组赛博朋克风格的城市夜景。」→ 它批量出图，你可以锁定风格只变构图。",
+  "tips": "①商用前读平台条款。②文字入图让 AI 拼，别指望渲染正确。",
+  "alt": "baoyu-image-gen",
+  "install": "skills add gencraft-labs/skills"
+ },
+ {
+  "name": "website-builder",
+  "folder": "07-视频与网页",
+  "level": 2,
+  "desc": "落地页快速搭建",
+  "when": "做活动页",
+  "intro": "落地页快速搭建：区块化结构（hero、特性、FAQ、CTA）、响应式、可直接部署。和 frontend-design 的区别：这个偏「快速出活」，那个偏「设计品味」。",
+  "good": "活动页、产品预告页；给客户快速搭演示站；MVP 的门面。",
+  "bad": "定制化深度有限；SEO 细节要自己补；复杂交互不适合。",
+  "example": "你说：「给我们的 App 预约活动做个落地页。」→ 它按区块生成，30 分钟内可部署的完整页面。",
+  "tips": "①文案自己写，AI 写的 CTA 太硬。②部署后跑一遍 Lighthouse。",
+  "alt": "frontend-design · web-artifacts-builder",
+  "install": "skills add flowkit-labs/skills"
+ },
+ {
+  "name": "remotion-best-practices",
+  "folder": "07-视频与网页",
+  "level": 1,
+  "desc": "用 React 写视频的官方规则",
+  "when": "Remotion 项目",
+  "intro": "Remotion 官方规则：用 React 写视频的正确姿势——useCurrentFrame 的时序管理、interpolate 缓动、音频同步、序列嵌套、渲染性能优化。30 多条规则文件。",
+  "good": "Remotion 项目开发；video-as-code 团队的规范。",
+  "bad": "不用 Remotion 就别装（description 会干扰）；学习曲线陡，要先懂 React。",
+  "example": "AI 写 Remotion 组件时自动按官方推荐：动画用 interpolate 而不是手写 setTimeout、音频用 Sequence 对齐帧。",
+  "tips": "①先跑通官方入门再装。②渲染参数（并发、分辨率）按机器调。",
+  "alt": "hyperframes",
+  "install": "skills add remotion-dev/skills"
+ },
+ {
+  "name": "anti-prose-slop",
+  "folder": "99-其他",
+  "level": 1,
+  "desc": "英文写作去 AI 味（非 GitHub 仓库）",
+  "when": "写英文文案",
+  "intro": "英文写作去 AI 味：删掉 delve into、it is worth noting、in today's fast-paced world 这类 AI 高频套话，换成具体、直接的表达。源不是 GitHub 仓库（域名站），本目录只有获取说明。",
+  "good": "英文营销文案；给老外看的邮件；任何一眼 AI 的英文文本。",
+  "bad": "只针对英文；改写后的语气要人工校准；部分 AI 味其实是中性专业，删过头会太口语。",
+  "example": "你说：「把这段英文改得不像 AI 写的。」→ 它删套话、拆长句、加具体细节，输出前后对照。",
+  "tips": "①改完读一遍顺不顺。②不同渠道（邮件、官网、广告）语气要分开调。",
+  "alt": "无",
+  "install": "skills add proseify.xyz"
+ },
+ {
+  "name": "polar-bear-1178",
+  "folder": "99-其他",
+  "level": 1,
+  "desc": "1178 个企业职能 skill 的整包",
+  "when": "企业 HR/管理场景",
+  "intro": "企业职能 skill 巨包：51 个 pack、1074 个 skill，覆盖 HR（招聘、绩效）、销售（话术、异议处理）、客服、项目管理、学习发展、设计思维，含英法双语。按 pack 组织，装时按职能挑包。",
+  "good": "企业培训场景；HR、销售、客服团队标准化话术；管理流程模板。",
+  "bad": "1178 个全装没有意义（description 互相干扰）；质量是模板级，需要业务方校准；个人开发者基本用不上。",
+  "example": "你是 HR：「用绩效面谈的 skill 准备谈话提纲。」→ 对应 pack 产出按 STAR 结构的提纲。",
+  "tips": "①按职能装 1-2 个 pack。②话术模板结合公司实际改。",
+  "alt": "无",
+  "install": "plugin marketplace add polar-bear-org/claude-skills"
+ }
+
+];
+</script>
+<script>
+const DATA = window.SKILLS || [];
+const folders = [...new Set(DATA.map(d => d.folder))].sort();
+const stars = n => n === 3 ? '★★★' : n === 2 ? '★★' : '★';
+const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const total = DATA.length;
+const rec = DATA.filter(d => d.level === 3).length;
+document.getElementById('h1').innerHTML = total + ' 个 AI 技能，<br>整理成一份能直接用的合集。';
+document.getElementById('stats').innerHTML =
+  '<div class="stat"><b>' + total + '</b><span>个技能</span></div>' +
+  '<div class="stat"><b>' + folders.length + '</b><span>个分类</span></div>' +
+  '<div class="stat"><b>' + rec + '</b><span>个强烈推荐</span></div>';
+const byFolder = {};
+folders.forEach(f => byFolder[f] = DATA.filter(d => d.folder === f).sort((a, b) => b.level - a.level || a.name.localeCompare(b.name)));
+let ci = 0;
+const listEl = document.getElementById('list');
+listEl.innerHTML = folders.map(f =>
+  '<section class="group" id="' + f + '"><div class="group-head"><h2>' + f + '</h2><span class="count">' + byFolder[f].length + '</span></div>' +
+  '<div class="grid">' + byFolder[f].map(d => {
+    const idx = ci++;
+    return '<article class="card" data-name="' + esc(d.name) + '" data-folder="' + esc(d.folder) + '" data-desc="' + esc(d.desc + ' ' + d.when + ' ' + d.intro) + '" style="--i:' + (idx % 8) + '">' +
+      '<div class="card-head"><h3>' + esc(d.name) + '</h3><span class="lvl l' + d.level + '">' + stars(d.level) + '</span></div>' +
+      '<p class="desc">' + esc(d.desc) + '</p>' +
+      '<p class="when"><span class="k">什么时候用</span>' + esc(d.when) + '</p>' +
+      '<span class="more">查看详情 →</span></article>';
+  }).join('') + '</div></section>').join('') +
+  '<div class="empty" id="empty">没找到匹配的技能</div>';
+document.getElementById('chips').innerHTML = folders.map(f =>
+  '<button class="chip" data-folder="' + esc(f) + '">' + f.replace(/^\d+-/, '') + ' <b>' + byFolder[f].length + '</b></button>').join('');
+
+const byName = Object.fromEntries(DATA.map(d => [d.name, d]));
+const q = document.getElementById('q');
+const chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+const groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+const overlay = document.getElementById('overlay');
+const dialog = document.getElementById('dialog');
+const dscroll = document.getElementById('d-scroll');
+let activeFolder = '';
+let openedFrom = null;
+let closing = false;
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0, rootMargin: '160px 0px' });
+cards.forEach(c => io.observe(c));
+function apply(){
+  const kw = q.value.trim().toLowerCase(); let shown = 0;
+  cards.forEach(c => {
+    const okKw = !kw || c.dataset.desc.toLowerCase().includes(kw) || c.dataset.name.toLowerCase().includes(kw);
+    const okF = !activeFolder || c.dataset.folder === activeFolder;
+    const show = okKw && okF;
+    c.style.display = show ? '' : 'none';
+    if (show && !c.classList.contains('in')) c.classList.add('in');
+    if (show) shown++;
+  });
+  groups.forEach(g => { g.style.display = Array.prototype.some.call(g.querySelectorAll('.card'), c => c.style.display !== 'none') ? '' : 'none'; });
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+q.addEventListener('input', apply);
+chips.forEach(ch => ch.addEventListener('click', () => {
+  const on = ch.classList.contains('on');
+  chips.forEach(c => c.classList.remove('on'));
+  if (!on) { ch.classList.add('on'); activeFolder = ch.dataset.folder; } else activeFolder = '';
+  apply();
+}));
+function stars2(n){ return n === 3 ? '★★★ 强烈推荐' : n === 2 ? '★★ 按需' : '★ 仅供参考'; }
+function renderDetail(d){
+  const altHtml = d.alt && d.alt !== '无'
+    ? d.alt.split(' · ').filter(Boolean).map(n => '<a href="javascript:void(0)" data-skill="' + esc(n) + '">' + esc(n) + '</a>').join('')
+    : '<span style="color:#777">无</span>';
+  const sec = (h, body) => '<div class="sec"><h4>' + h + '</h4>' + body + '</div>';
+  const p = t => '<p>' + esc(t) + '</p>';
+  const ul = arr => '<ul>' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  dscroll.innerHTML =
+    '<div class="d-top"><span class="lvl l' + d.level + '">' + stars2(d.level) + '</span>' +
+    '<span class="d-tag">' + esc(d.folder) + '</span></div>' +
+    '<h2>' + esc(d.name) + '</h2>' +
+    sec('这是什么', p(d.intro)) +
+    sec('擅长什么', ul(d.good.split('；').filter(Boolean))) +
+    sec('局限与坑', ul(d.bad.split('；').filter(Boolean))) +
+    sec('用起来什么样', p(d.example)) +
+    sec('上手建议', ul(d.tips.split(/(?=①)/).filter(Boolean))) +
+    sec('相关 / 替代', '<p class="alt">' + altHtml + '</p>') +
+    sec('安装', '<div class="cmd"><code id="d-inst">' + esc(d.install || '') + '</code><button class="copy" id="copyBtn">复制</button></div>');
+}
+function flipIn(fromRect){
+  const target = dialog.getBoundingClientRect();
+  const dx = (fromRect.left + fromRect.width / 2) - (target.left + target.width / 2);
+  const dy = (fromRect.top + fromRect.height / 2) - (target.top + target.height / 2);
+  const sx = Math.max(.2, fromRect.width / target.width), sy = Math.max(.2, fromRect.height / target.height);
+  const short = Math.abs(dx) < 40 && Math.abs(dy) < 40 && sx > .8;
+  if (short) return dialog.animate([{ opacity: .2, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+  dialog.style.willChange = 'transform';
+  const a = dialog.animate(
+    [{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: .4 },
+     { transform: 'none', opacity: 1 }],
+    { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
+  const clean = () => { dialog.style.willChange = ''; };
+  a.onfinish = clean;
+  setTimeout(clean, 460);
+  return a;
+}
+function openDetail(name, fromCard){
+  const d = byName[name]; if (!d) return;
+  renderDetail(d);
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  openedFrom = fromCard || null;
+  if (openedFrom) openedFrom.classList.add('picked');
+  dscroll.scrollTop = 0;
+  if (reduced()) return;
+  overlay.classList.add('anim');
+  const target = dialog.getBoundingClientRect();
+  let fromRect;
+  if (fromCard) fromRect = fromCard.getBoundingClientRect();
+  else fromRect = { width: target.width * .68, height: target.height * .68, left: target.left + target.width * .16, top: target.top + target.height * .16 };
+  flipIn(fromRect);
+}
+function closeDetail(){
+  if (closing || !overlay.classList.contains('show')) return;
+  closing = true;
+  const fromCard = openedFrom;
+  const target = dialog.getBoundingClientRect();
+  let anim;
+  if (fromCard && !reduced()) {
+    const fr = fromCard.getBoundingClientRect();
+    const dx = (fr.left + fr.width / 2) - (target.left + target.width / 2);
+    const dy = (fr.top + fr.height / 2) - (target.top + target.height / 2);
+    dialog.style.willChange = 'transform';
+    anim = dialog.animate(
+      [{ transform: 'none', opacity: 1 },
+       { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + fr.width / target.width + ',' + fr.height / target.height + ')', opacity: .3 }],
+      { duration: 320, easing: 'cubic-bezier(.55,0,.55,.2)' });
+    const clean = () => { dialog.style.willChange = ''; };
+    anim.onfinish = clean;
+    setTimeout(clean, 400);
+  } else {
+    anim = dialog.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.94)' }], { duration: 160, easing: 'ease-out' });
+  }
+  overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 190, easing: 'ease-out' });
+  const done = () => {
+    overlay.classList.remove('show', 'anim');
+    document.body.style.overflow = '';
+    if (fromCard) fromCard.classList.remove('picked');
+    closing = false; openedFrom = null;
+    if (location.hash.indexOf('#skill/') === 0) history.replaceState(null, '', location.pathname);
+  };
+  anim.onfinish = done;
+  setTimeout(done, 400);
+}
+document.addEventListener('click', e => {
+  const cardEl = e.target.closest('.card');
+  if (cardEl && !e.target.closest('a')) { openDetail(cardEl.dataset.name, cardEl); return; }
+  const altLink = e.target.closest('.alt a');
+  if (altLink) {
+    const name = altLink.dataset.skill; if (!byName[name]) return;
+    renderDetail(byName[name]); dscroll.scrollTop = 0;
+    if (location.hash.indexOf('#skill/') === 0) history.replaceState(null, '', '#skill/' + name);
+    return;
+  }
+  if (e.target === overlay) closeDetail();
+});
+document.getElementById('closeBtn').addEventListener('click', closeDetail);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeDetail();
+  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.id === 'copyBtn') {
+    const t = document.getElementById('d-inst').textContent;
+    navigator.clipboard.writeText(t).then(() => {
+      e.target.textContent = '已复制'; setTimeout(() => e.target.textContent = '复制', 1200);
+    });
+  }
+});
+if (location.hash.indexOf('#skill/') === 0) {
+  const n = decodeURIComponent(location.hash.slice(7));
+  if (byName[n]) openDetail(n, document.querySelector('.card[data-name="' + n + '"]'));
+}
+</script></body></html>
